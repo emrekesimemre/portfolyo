@@ -1,6 +1,6 @@
 "use client";
 import { ArrowUpRight, ArrowUp } from "lucide-react";
-import { profile } from "@/data/portfolio";
+import { profile, socialLinks } from "@/data/portfolio";
 import { Commands, Preferences, CopyButton } from "./Controls";
 import { usePortfolio } from "./LanguageProvider";
 
@@ -23,8 +23,14 @@ export default function Footer() {
         <span>
           {profile.city}, {profile.country}
         </span>
-        {profile.githubUrl && <a href={profile.githubUrl}>GitHub</a>}
-        {profile.linkedinUrl && <a href={profile.linkedinUrl}>LinkedIn</a>}
+        <div className="social-links">
+          {socialLinks.map(({ label, url }) => (
+            <a key={label} href={url} target="_blank" rel="noopener noreferrer">
+              {label}
+              <ArrowUpRight />
+            </a>
+          ))}
+        </div>
         <div className="utilities">
           <Commands />
           <Preferences />

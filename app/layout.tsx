@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { LanguageProvider } from "@/components/LanguageProvider";
@@ -16,9 +17,16 @@ export const metadata: Metadata = {
   metadataBase: new URL(profile.url),
   title,
   description,
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: ["/share.png"],
+  },
   openGraph: {
     title,
     description,
+    images: [{ url: "/share.png", width: 1200, height: 630, alt: title }],
     type: "profile",
     url: profile.url,
     locale: "tr_TR",
@@ -46,6 +54,7 @@ export default function RootLayout({
       </head>
       <body>
         <LanguageProvider>{children}</LanguageProvider>
+        {process.env.VERCEL_ENV === "production" && <Analytics />}
       </body>
     </html>
   );

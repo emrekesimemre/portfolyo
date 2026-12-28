@@ -1,7 +1,7 @@
 "use client";
 import { useId, useLayoutEffect, useRef, useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Check, Copy, Moon, Sun, X } from "lucide-react";
+import { Check, Copy, Link2, Moon, Sun, X } from "lucide-react";
 import { copyText, usePortfolio } from "./LanguageProvider";
 import { spring } from "./motion";
 import { profile } from "@/data/portfolio";
@@ -45,6 +45,7 @@ export function Commands({ hint = false }: { hint?: boolean }) {
     <button
       className="command"
       aria-label={hint ? undefined : "⌘K " + t.command}
+      aria-haspopup="dialog"
       aria-keyshortcuts="Meta+k Control+k"
       onClick={() => open("commands")}
     >
@@ -95,6 +96,37 @@ export function CopyButton({ code }: { code?: string }) {
   );
 }
 
+export function ShareLink({ href }: { href: string }) {
+  const { t } = usePortfolio();
+  const [result, setResult] = useState<"copied" | "failed" | null>(null);
+  const timer = useRef(0);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const label = result ? t[result] : t.copyLink;
+  async function copy() {
+    const url = new URL(href, location.href);
+    const ok = await copyText(url.href);
+    setResult(ok ? "copied" : "failed");
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setResult(null), 1800);
+  }
+  return (
+    <button
+      className="icon share-link"
+      onClick={copy}
+      title={label}
+      aria-label={label}
+    >
+      {result === "copied" ? <Check /> : <Link2 />}
+      <span role="status" className="share-status">
+        {result && label}
+      </span>
+    </button>
+  );
+}
+
+// A case opened from the palette should return to the original control.
+const returnTargets = new WeakMap<Element, HTMLElement>();
+
 export function Dialog({
   kind,
   label,
@@ -109,10 +141,14 @@ export function Dialog({
   useLayoutEffect(() => {
     const dialog = ref.current!;
     const focused = document.activeElement;
+    const parent = focused?.closest("dialog");
     const previous =
-      focused?.closest("dialog") || focused === document.body
-        ? document.querySelector("header .command")
-        : focused;
+      (parent
+        ? returnTargets.get(parent)
+        : focused instanceof HTMLElement && focused !== document.body
+          ? focused
+          : null) ?? document.querySelector<HTMLElement>("header .command");
+    if (previous) returnTargets.set(dialog, previous);
     dialog.showModal();
     dialog
       .querySelector<HTMLElement>("input, [data-close]")

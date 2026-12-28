@@ -25,7 +25,7 @@ export default function Header() {
   }, [overlay, open]);
   return (
     <>
-      <a className="skip" href="#work">
+      <a className="skip" href="#top">
         {t.skip}
       </a>
       <header className={raised ? "raised" : ""}>
@@ -35,11 +35,14 @@ export default function Header() {
           </svg>
         </a>
         <nav aria-label={t.menu}>
-          {[0, 1, 2, 5].map((i) => (
-            <a href={"#" + sections[i]} key={i}>
-              {t.nav[i]}
-            </a>
-          ))}
+          {sections.map(
+            (id, i) =>
+              id !== "stack" && (
+                <a href={"#" + id} key={id}>
+                  {t.nav[i]}
+                </a>
+              ),
+          )}
         </nav>
         <div className="utilities">
           <Commands />
@@ -48,6 +51,7 @@ export default function Header() {
             className="icon hamburger"
             onClick={() => open("menu")}
             aria-label={t.menu}
+            aria-haspopup="dialog"
             aria-expanded={overlay === "menu"}
           >
             <Menu />

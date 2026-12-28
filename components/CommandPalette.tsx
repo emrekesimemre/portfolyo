@@ -2,7 +2,9 @@
 import { useEffect, useState, useRef } from "react";
 import { AnimatePresence } from "framer-motion";
 import {
+  Download,
   Search,
+  ArrowUpRight,
   ArrowDownRight,
   ArrowUp,
   CornerDownLeft,
@@ -12,7 +14,8 @@ import {
   Layers,
   FlaskConical,
 } from "lucide-react";
-import { projects, sections } from "@/data/portfolio";
+import { projects, sections, socialLinks } from "@/data/portfolio";
+import { cvLink } from "./portfolioLinks";
 import { Dialog } from "./Controls";
 import { usePortfolio } from "./LanguageProvider";
 
@@ -45,6 +48,25 @@ function SearchPanel() {
       icon: Layers,
       run: () => open(i),
     })),
+    ...socialLinks.map(({ label, url }) => ({
+      label,
+      icon: ArrowUpRight,
+      run: () => {
+        window.open(url, "_blank", "noopener,noreferrer");
+        open(null);
+      },
+    })),
+    {
+      label: t.cv + " · PDF · " + lang.toUpperCase(),
+      icon: Download,
+      run: () => {
+        const link = document.createElement("a");
+        link.href = cvLink(lang);
+        link.download = "";
+        link.click();
+        open(null);
+      },
+    },
     { label: t.copyEmail, icon: Mail, run: copyEmail },
     {
       label: dark ? t.light : t.dark,

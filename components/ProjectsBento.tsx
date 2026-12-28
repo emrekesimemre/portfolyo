@@ -1,5 +1,5 @@
 "use client";
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ArrowRight, Building2 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { projects } from "@/data/portfolio";
 import { usePortfolio } from "./LanguageProvider";
@@ -23,36 +23,51 @@ export default function ProjectsBento() {
         <div className="section-title">
           <h2>
             {t.work}
-            <sup>0{projects.length}</sup>
+            <sup>{String(projects.length).padStart(2, "0")}</sup>
           </h2>
-          <a href="#archive">
-            {t.all}
-            <ArrowDownRight />
-          </a>
         </div>
         <div className="bento grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12">
           {projects.map((p, i) => (
             <article
               className={
-                "project " +
-                ([0, 3, 4].includes(i) ? "lg:col-span-7" : "lg:col-span-5")
+                "project " + (i < 3 ? "lg:col-span-4" : "lg:col-span-6")
               }
               key={p.id}
               onMouseMove={spotlight}
             >
-              <ProjectArt id={p.id} name={p.name} />
+              <ProjectArt id={p.id} />
               <div className="project-info">
-                <h3>
-                  <button onClick={() => open(i)} aria-haspopup="dialog">
-                    {p.name}
-                    <span>
-                      <ArrowUpRight />
-                    </span>
-                  </button>
-                </h3>
+                <h3>{p.name}</h3>
                 <div className="meta">{p.role[lang]}</div>
                 <p>{p.summary[lang]}</p>
                 <Tags items={p.stack.slice(0, 3)} />
+                <div className="project-actions">
+                  <button
+                    className="case-trigger"
+                    onClick={() => open(i)}
+                    aria-haspopup="dialog"
+                    aria-label={t.study + " · " + p.name}
+                  >
+                    {t.study}
+                    <ArrowRight aria-hidden="true" />
+                  </button>
+                  {p.url ? (
+                    <a
+                      href={p.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={t.live + " · " + p.name}
+                    >
+                      {t.live}
+                      <ArrowUpRight aria-hidden="true" />
+                    </a>
+                  ) : (
+                    <span>
+                      <Building2 aria-hidden="true" />
+                      {t.companyProduct}
+                    </span>
+                  )}
+                </div>
               </div>
             </article>
           ))}

@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import { useState, useEffect } from "react";
 import {
   ArrowDown,
@@ -36,17 +37,17 @@ export default function Hero() {
   const { t } = usePortfolio();
   return (
     <>
-      <section className="hero" aria-labelledby="name">
+      <section className="hero" aria-labelledby="headline">
         <div className="intro">
           <div className="status">
             <i />
             {t.status}
             <IstanbulClock />
           </div>
-          <h1 id="name">
-            {profile.name}
-            <span aria-hidden="true">.</span>
-          </h1>
+          <div className="hero-role">
+            <strong>{profile.name}</strong> · {t.heroRole}
+          </div>
+          <h1 id="headline">{t.headline}</h1>
           <p>{t.intro}</p>
           <div className="actions">
             <a href="#work" className="btn primary">
@@ -57,7 +58,15 @@ export default function Hero() {
             <Commands hint />
           </div>
         </div>
-        <div className="art" aria-hidden="true" />
+        <Image
+          className="art"
+          src="/layers.svg"
+          width={620}
+          height={500}
+          alt=""
+          loading="eager"
+          fetchPriority="high"
+        />
       </section>
       <ul className="summary">
         <li>
