@@ -7,9 +7,9 @@ Next.js App Router, TypeScript, Tailwind CSS, Framer Motion ve Lucide ile hazır
 - `npm run lint` ve `npm run build` ile doğrula. İlk derlemede `next/font` için Google Fonts erişimi gerekir.
 - Yerel statik önizleme için `python3 -m http.server 4173 --bind 127.0.0.1 --directory out` çalıştır.
 
-## CV dosyaları
+## CV
 
-Deneyim bölümü ve komut menüsü, etkin dildeki tek sayfalık PDF’yi indirir. Portfolyo bilgileri değiştiğinde Node.js 22.18 veya üzeri ve Chrome kurulu bir bilgisayarda `npm run cv` çalıştır. Chrome farklı bir konumdaysa `CHROME_PATH` ile çalıştırılabilir dosyanın yolunu ver. Komut, `public/Emre-Kesim-CV-TR.pdf` ve `public/Emre-Kesim-CV-EN.pdf` dosyalarını yeniden üretir. Özel bir PDF yerleştirdiysen bu komut dosyanın üzerine yazar. Normal derleme CV’leri değiştirmez.
+Deneyim bölümü ve komut menüsü her iki dilde de `public/emre-kesim-resume.pdf` dosyasını indirir. CV’yi güncellemek için bu dosyayı değiştir. `npm run cv` yalnızca yerel `.cv-drafts/` dizininde taslak oluşturur.
 
 ## Yayın
 

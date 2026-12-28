@@ -1,5 +1,11 @@
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -28,6 +34,7 @@ const escape = (value) =>
 const link = (url, label) => `<a href="${escape(url)}">${escape(label)}</a>`;
 
 try {
+  mkdirSync(".cv-drafts", { recursive: true });
   for (const lang of ["tr", "en"]) {
     const t = dictionary[lang];
     const stem = "Emre-Kesim-CV-" + lang.toUpperCase();
@@ -89,7 +96,7 @@ ${projects
     const pdf = readFileSync(output);
     if (pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)?.length !== 1)
       throw new Error(stem + " must fit on one page");
-    writeFileSync("public/" + stem + ".pdf", pdf);
+    writeFileSync(".cv-drafts/" + stem + ".pdf", pdf);
     console.log(stem, pdf.length);
   }
 } finally {

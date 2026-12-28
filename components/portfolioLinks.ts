@@ -1,8 +1,7 @@
-import { projects, type Language } from "@/data/portfolio";
+import { projects } from "@/data/portfolio";
 
-export function cvLink(lang: Language) {
-  return "/Emre-Kesim-CV-" + lang.toUpperCase() + ".pdf";
-}
+export const cvLink = "/emre-kesim-resume.pdf";
+export const cvFilename = "Emre Kesim - Frontend Developer Resume.pdf";
 
 export const demoIds = ["search", "idempotency", "sync"];
 export function demoLink(index: number) {

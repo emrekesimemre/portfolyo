@@ -15,7 +15,7 @@ import {
   FlaskConical,
 } from "lucide-react";
 import { projects, sections, socialLinks } from "@/data/portfolio";
-import { cvLink } from "./portfolioLinks";
+import { cvFilename, cvLink } from "./portfolioLinks";
 import { Dialog } from "./Controls";
 import { usePortfolio } from "./LanguageProvider";
 
@@ -57,12 +57,12 @@ function SearchPanel() {
       },
     })),
     {
-      label: t.cv + " · PDF · " + lang.toUpperCase(),
+      label: t.cv + " · PDF · EN",
       icon: Download,
       run: () => {
         const link = document.createElement("a");
-        link.href = cvLink(lang);
-        link.download = "";
+        link.href = cvLink;
+        link.download = cvFilename;
         link.click();
         open(null);
       },

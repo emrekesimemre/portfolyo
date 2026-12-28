@@ -1,6 +1,6 @@
 "use client";
 import { Download } from "lucide-react";
-import { cvLink } from "./portfolioLinks";
+import { cvFilename, cvLink } from "./portfolioLinks";
 import { motion } from "framer-motion";
 import { education, experience } from "@/data/portfolio";
 import { usePortfolio } from "./LanguageProvider";
@@ -13,13 +13,14 @@ export default function Experience() {
       <div className="section-title">
         <h2>{t.nav[2]}</h2>
         <a
-          href={cvLink(lang)}
-          download
+          href={cvLink}
+          download={cvFilename}
+          hrefLang="en"
           className="cv-link"
           type="application/pdf"
         >
           <Download aria-hidden="true" />
-          {t.cv} <small>PDF · {lang.toUpperCase()}</small>
+          {t.cv} <small>PDF · EN</small>
         </a>
       </div>
       {experience.map((job) => (
