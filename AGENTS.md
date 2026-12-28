@@ -36,3 +36,9 @@ Retain qualifying friction even if it is later fixed or worked around; record th
 Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
+
+## Portfolyo
+- İçerik ve doğrulanmış bağlantıları iki dilde `data/portfolio.ts` içinde tut.
+- `app/` sayfalarını sunucuda oluştur. Tarayıcı etkileşimlerini `components/` içine ayır.
+- Statik çıktı, klavye kullanımı ve azaltılmış hareket desteğini koru.
+- Teslimden önce `npm run lint` ve `npm run build` çalıştır.
