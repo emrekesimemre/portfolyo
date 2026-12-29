@@ -3,7 +3,7 @@ const pair = <T>(tr: T, en: T) => ({ tr, en });
 export const profile = {
   name: "Emre Kesim",
   role: "Full-Stack Web Developer",
-  email: "emrekesim34@gmail.com",
+  email: "info@emrekesim.com.tr",
   year: 2026,
   remote: "Remote",
   focus: "Next.js · React · TS",
