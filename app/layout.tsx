@@ -1,3 +1,4 @@
+import GoogleAnalytics from "@/components/GoogleAnalytics";
 import WebAnalytics from "@/components/WebAnalytics";
 import { analyticsToken } from "./analytics";
 import type { Metadata } from "next";
@@ -55,6 +56,7 @@ export default function RootLayout({
       </head>
       <body>
         {children}
+        {process.env.NODE_ENV === "production" && <GoogleAnalytics />}
         {analyticsToken && (
           <WebAnalytics token={analyticsToken} origin={profile.url} />
         )}

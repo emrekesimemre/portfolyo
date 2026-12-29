@@ -1,6 +1,7 @@
 "use client";
 import { ArrowUpRight, ArrowUp } from "lucide-react";
-import { profile, socialLinks } from "@/data/portfolio";
+import Link from "next/link";
+import { blog, profile, socialLinks } from "@/data/portfolio";
 import { Commands, Preferences, CopyButton } from "./Controls";
 import PrivacyLink from "./PrivacyLink";
 import RegionLinks from "./RegionLinks";
@@ -28,6 +29,7 @@ export default function Footer() {
           {lang === "tr" && <RegionLinks />}
         </div>
         <div className="social-links">
+          <Link href={blog.path[lang]}>Blog</Link>
           {socialLinks.map(({ label, url }) => (
             <a key={label} href={url} target="_blank" rel="noopener noreferrer">
               {label}

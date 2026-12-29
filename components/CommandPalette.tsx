@@ -63,7 +63,9 @@ function SearchPanel() {
         const link = document.createElement("a");
         link.href = cvLink;
         link.download = cvFilename;
+        document.body.append(link);
         link.click();
+        link.remove();
         open(null);
       },
     },

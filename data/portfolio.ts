@@ -654,14 +654,14 @@ export const regions = [
   { name: "Balıkesir", slug: "balikesir-web-tasarim" },
   { name: "Manyas", slug: "manyas-web-tasarim" },
   { name: "Gönen", slug: "gonen-web-tasarim" },
+  { name: "Karacabey", slug: "karacabey-web-tasarim" },
+  { name: "Erdek", slug: "erdek-web-tasarim" },
   { name: "Bandırma", slug: "bandirma-web-tasarim" },
 ] as const;
 
 export const serviceAreas = [
   ...regions.map(({ name }) => name),
   "Susurluk",
-  "Erdek",
-  "Karacabey",
 ];
 
 export const services = {
@@ -841,6 +841,36 @@ export const regionalContent: Record<
       ],
     ],
   },
+  "karacabey-web-tasarim": {
+    title: "Karacabey Web Tasarım ve Ürün Kataloğu",
+    description: "Karacabey’de tarım makineleri, yedek parça ve gıda üreticileri için mobil ürün katalogları ve ürüne özel teklif formları hazırlıyorum.",
+    intro: "Müşteriniz tarladan telefonuyla doğru parçayı aradığında hangi bilgilere ihtiyaç duyuyor? Karacabey’deki üreticiler için model kodundan uyumlu parçaya, oradan fiyat talebine ulaşabileceği siteler tasarlıyorum.",
+    examples: [
+      ["Tarım makineleri", "Alıcı, traktör gücünü ve çalışma genişliğini seçerek uygun ekipmanları yan yana karşılaştırabilir."],
+      ["Yedek parça", "Parça koduyla arama yapan müşteri uyumlu modelleri görür. Teklif formunu açtığında seçtiği parçanın kodu hazır gelir."],
+      ["Gıda üretimi", "Toptan alıcılar ambalaj seçeneklerini inceleyip miktar, teslim ilçesi ve istedikleri tarih ile fiyat sorabilir."],
+    ],
+    faq: [
+      ["Kataloğumuz Excel’de. Ürünleri tek tek girmemiz gerekir mi?", "Önce örnek bir dosyada ürün kodlarını ve fotoğraf adlarını eşleştiririm. Eşleşmeyen kayıtları birlikte kontrol edip kalan ürünleri topluca aktarabiliriz."],
+      ["Fiyat göstermeden teklif alabilir miyiz?", "Evet. Ziyaretçi birkaç ürünü aynı listeye ekleyip her biri için miktar belirtebilir. Satış ekibiniz tek talep üzerinden fiyatlandırma yapar."],
+      ["Stok bilgisini kim güncelleyecek?", "Mevcut stok yazılımınız veri paylaşabiliyorsa bağlantı seçeneklerini incelerim. Elle güncellenecek bir katalogda son güncelleme tarihini gösterebiliriz."],
+    ],
+  },
+  "erdek-web-tasarim": {
+    title: "Erdek Web Tasarım ve Pansiyon Siteleri",
+    description: "Erdek’te otel, apart ve pansiyonlar için oda karşılaştırması, sezon fiyatları ve WhatsApp üzerinden müsaitlik talebi sunan siteler tasarlıyorum.",
+    intro: "Erdek’te tatil planlayan bir aile, dört kişinin hangi odada kalabileceğini ve seçtiği tarihlerde ne ödeyeceğini bilmek ister. Oda fotoğraflarını, yatak düzenini ve dönem fiyatlarını aynı sayfada gösteren mobil siteler hazırlıyorum.",
+    examples: [
+      ["Oda seçimi", "Misafirler oda kapasitesini, ayrı yatak sayısını ve mutfak olanaklarını tek ekranda karşılaştırabilir."],
+      ["Sezon fiyatları", "Hafta sonu ve bayram tarifelerini tarih aralıklarıyla gösteririm. Fiyatın kişi başına mı oda başına mı olduğunu açıkça belirtirim."],
+      ["Tesise ulaşım", "İşletmenin verdiği yol tarifi, otopark girişi ve plaja yürüyüş rotasını telefondan kolayca açılabilecek şekilde düzenlerim."],
+    ],
+    faq: [
+      ["WhatsApp mesajına konaklama tarihleri eklenebilir mi?", "Evet. Seçilen oda, giriş ve çıkış tarihleri ile kişi sayısını mesaj taslağına eklerim. Misafir mesajı kontrol edip kendisi gönderir."],
+      ["Müsaitlik talebi odayı otomatik olarak ayırır mı?", "Talep formu yalnızca bilgileri size iletir. Kesin rezervasyon için tesisin onayını beklemek gerektiğini misafire gösteririm."],
+      ["Sezon dışında gelen talepleri nasıl yönetebiliriz?", "Kapalı olduğunuz tarihleri takvimde seçime kapatabilir, yeni sezonun açılış tarihini ve erken rezervasyon koşullarını yayımlayabilirsiniz."],
+    ],
+  },
   "bandirma-web-tasarim": {
     title: "Bandırma Web Tasarım ve Web Uygulama Geliştirme",
     description:
@@ -907,10 +937,17 @@ export const privacy = {
     "I use Cloudflare Web Analytics to understand page usage and loading speed. Your browser automatically sends page and referrer URLs, browser information and load times to Cloudflare. This measurement uses neither cookies nor local storage. To the extent personal data is processed, I rely on my legitimate interest in improving the site without harming your rights (KVKK Article 5(2)(f)).",
   ),
   disabled: pair(
-    "Bu sürümde siteye eklenmiş bir ziyaretçi ölçüm betiği çalışmıyor.",
-    "This version of the site does not run a visitor analytics script.",
+    "Cloudflare Web Analytics bu sürümde kapalı.",
+    "Cloudflare Web Analytics is disabled in this version.",
   ),
   sections: [
+    {
+      heading: pair("Google Analytics çerezleri", "Google Analytics cookies"),
+      body: pair(
+        "İzin verirseniz Google Analytics sayfa ziyaretlerini ve WhatsApp, e-posta ve CV bağlantılarına tıklamaları ölçer. Google, çerez tanımlayıcılarını, cihaz bilgilerini ve ziyaret verilerini yurt dışında işleyebilir. Mesaj içeriğini ölçüm için göndermem. Tercihinizi tarayıcınızda analytics-choice anahtarıyla saklarım. Sayfanın altındaki Analiz çerezi tercihleri bölümünden izninizi geri çekebilirsiniz.",
+        "With your consent, Google Analytics measures page visits and clicks on WhatsApp, email and CV links. Google may process cookie identifiers, device information and visit data abroad. I do not send message content for measurement. Your choice is stored locally under analytics-choice. You can withdraw consent using Analytics cookie preferences at the bottom of the page.",
+      ),
+    },
     {
       heading: pair("Siteye erişim ve güvenlik", "Access and security"),
       body: pair(
@@ -950,4 +987,124 @@ export const privacy = {
       ),
     },
   ],
+};
+
+export const blog = {
+  path: pair("/blog/", "/blog/en/"),
+  title: pair("İşletmeler için web rehberi", "A business owner’s guide to websites"),
+  intro: pair(
+    "İlk tekliften site teslimine kadar doğru soruları sorabilmeniz için pratik örnekler.",
+    "Practical examples to help you ask the right questions from the first quote to handover.",
+  ),
+  contact: pair("WhatsApp’tan teklif al", "Request a quote on WhatsApp"),
+  prompt: pair(
+    "İşletmenizi ve müşterinizin sitede tamamlamasını istediğiniz ilk işi yazın. Birlikte ilk sürümün kapsamını belirleyelim.",
+    "Tell me about your business and the first task a customer should complete on your site. We can plan the first release together.",
+  ),
+};
+
+export const posts = [
+  {
+    path: pair("/blog/web-sitesi-fiyatlari/", "/blog/website-costs/"),
+    title: pair("Web sitesi fiyatları neden değişir?", "Why do website quotes vary?"),
+    intro: pair(
+      "İki teklif de beş sayfalık bir site için olabilir. Aradaki fiyat farkını anlamak için bir pansiyonun oda sayfasına bakalım.",
+      "Two quotes can both cover five pages. A guesthouse room page shows where the difference in cost comes from.",
+    ),
+    sections: [
+      {
+        heading: pair("Bir oda sayfası, üç ayrı iş", "One room page, three different jobs"),
+        body: pair(
+          "İlk seçenekte oda fotoğrafları, yatak sayısı ve bir WhatsApp bağlantısı var. İkinci seçenekte misafir tarih seçiyor, site sezon tarifesine göre toplam tutarı hesaplıyor. Üçüncü seçenekte ödeme alınıyor ve oda diğer satış kanallarında kapatılıyor. Son iki seçenekte sezon geçişleri, iptaller ve çakışan talepler için de kurallar belirlemek gerekiyor.",
+          "The simplest page shows photos, bed count and a WhatsApp link. A second version calculates a total from dates and seasonal rates. A third takes payment and closes the room on other booking channels. Those extra features require decisions about seasonal boundaries, cancellations and overlapping requests.",
+        ),
+      },
+      {
+        heading: pair("İlk yılın toplamını hesaplayın", "Calculate the first-year total"),
+        body: pair(
+          "Teklifte tasarım, yazılım ve içerik girişini ayrı satırlarda isteyin. Bunlara alan adı, barındırma, lisans ve varsa aylık bakımın on iki katını ekleyin. İkinci yıl hangi ücretlerin tekrarlanacağını sorun. Özellikle oda fotoğraflarını kimin düzenleyip yükleyeceğini yazılı hale getirin.",
+          "Ask for design, development and content entry as separate items. Add the domain, hosting, licences and twelve months of any maintenance fee. Ask which costs recur in year two. Agree in writing who will edit and upload the room photos.",
+        ),
+      },
+      {
+        heading: pair("Aynı talebi iki firmaya da gönderin", "Send both suppliers the same brief"),
+        body: pair(
+          "Şu örneği uyarlayın. “Sekiz odalı bir pansiyonuz. Fotoğraflar hazır. Misafirler tarih ve kişi sayısını WhatsApp’tan gönderecek. Fiyatları kendimiz değiştireceğiz. İlk yıl toplamını ve yıllık yenileme giderlerini ayrı paylaşır mısınız?” Böylece iki teklifte de hangi işlerin dahil olduğunu kontrol edebilirsiniz.",
+          "Try this brief. “We run an eight-room guesthouse and have photos ready. Guests will send dates and party size via WhatsApp. We need to edit rates ourselves. Could you separate the first-year total from annual renewals?” Check both replies against each requirement.",
+        ),
+      },
+    ],
+  },
+  {
+    path: pair("/blog/isletme-web-sitesi/", "/blog/business-website/"),
+    title: pair("İşletmenizin web sitesinde ilk ne olmalı?", "What should your business website show first?"),
+    intro: pair(
+      "Telefonunuza gelen son on müşteri sorusunu düşünün. Aynı soru birkaç kez sorulduysa ana sayfanız için iyi bir başlangıç buldunuz.",
+      "Think about the last ten customer enquiries you received. A question that came up several times is a good place to start your homepage.",
+    ),
+    sections: [
+      {
+        heading: pair("Bir müşterinin kararını izleyin", "Follow one customer’s decision"),
+        body: pair(
+          "Örneğin Karacabey’de yedek parça satıyorsunuz. Arayanlar çoğunlukla parçanın hangi modele uyduğunu soruyorsa ilk ekranda model araması sunun. Sonuçta parça kodu, ölçüler ve bağlantı noktalarını gösteren yakın plan bir fotoğraf yer alsın.",
+          "Suppose you sell spare parts in Karacabey. If callers often ask about compatibility, put model search on the first screen. Show a part number, dimensions and a close-up of the mounting points in each result.",
+        ),
+      },
+      {
+        heading: pair("Görüşmenin kaldığı yerden devam edin", "Carry the details into the conversation"),
+        body: pair(
+          "Müşteri doğru parçayı bulduktan sonra “Fiyat sor” düğmesine dokunduğunda ürün kodunu mesaj taslağına ekleyin. Örneğin “A12 parçasından iki adet lazım. Gönen’e ne zaman gönderebilirsiniz?” mesajı satış ekibine yanıt hazırlamak için gereken bilgiyi verir.",
+          "When a customer taps “Ask for price”, include the part number in the draft. A message such as “I need two A12 parts. When can you ship to Gönen?” gives the sales team enough context to reply.",
+        ),
+      },
+      {
+        heading: pair("Yayından önce telefonla deneyin", "Test it on a phone before launch"),
+        body: pair(
+          "Ürünleri tanımayan birine bir model adı verin. Yardım etmeden uygun parçayı bulmasını ve mesaj taslağını açmasını isteyin. Nerede duraksadığını not edin. Yayından sonra hangi soruların hâlâ telefonla geldiğini haftalık kontrol edin.",
+          "Give someone unfamiliar with your catalogue a model name. Ask them to find a compatible part and open the message draft without help. Note where they hesitate. After launch, review the questions that still come in by phone each week.",
+        ),
+      },
+    ],
+  },
+  {
+    path: pair("/blog/balikesir-web-tasarimci-secimi/", "/blog/choosing-a-web-designer-in-balikesir/"),
+    title: pair("Balıkesir’de web tasarımcı seçerken ne sormalı?", "Choosing a web designer in Balıkesir"),
+    intro: pair(
+      "İlk görüşmeye gerçek bir müşteri talebiyle gidin. Tasarımcının bu talebi nasıl ele aldığını görmek, portfolyodaki ekran görüntülerini değerlendirmenizi kolaylaştırır.",
+      "Bring a real customer enquiry to your first meeting. Seeing how a designer handles it gives you context for the screenshots in their portfolio.",
+    ),
+    sections: [
+      {
+        heading: pair("“Bunu telefonda gösterebilir misiniz?”", "“Can you show me on a phone?”"),
+        body: pair(
+          "Örneğin Erdek’te bir apart işletiyorsanız dört kişilik bir ailenin uygun odayı nasıl bulacağını sorun. Tasarımcıdan yayındaki bir projesinde benzer bir işlemi göstermesini isteyin. Fotoğraflar yüklenirken fiyatın okunup okunmadığına ve iletişim düğmesinin erişilebilirliğine bakın.",
+          "If you run holiday apartments in Erdek, ask how a family of four would find a suitable room. Have the designer demonstrate a similar task on a live project. Check whether the price stays readable while photos load and whether the contact button is easy to reach.",
+        ),
+      },
+      {
+        heading: pair("“Sezon açıldığında fiyatı nasıl değiştiririm?”", "“How do I change rates next season?”"),
+        body: pair(
+          "Bir güncellemeyi baştan sona tarif etmelerini isteyin. Panel varsa kimlerin erişeceğini ve değişikliği yayımlamadan önce nasıl kontrol edeceğinizi öğrenin. Güncellemeyi tasarımcı yapacaksa dönüş süresini ve ücreti teklife ekletin.",
+          "Ask for a walkthrough of a single update. If there is an admin panel, find out who has access and how to preview changes. If the designer handles updates, include turnaround times and fees in the quote.",
+        ),
+      },
+      {
+        heading: pair("“Teslim günü hangi hesapları alacağım?”", "“Which accounts will I have at handover?”"),
+        body: pair(
+          "Alan adı, barındırma ve ölçüm hesaplarını bir listeye yazın. Her biri için hesap sahibini, yenileme tarihini ve erişim yetkisini belirleyin. Teslimde kendi hesabınızdan giriş yapıp bir deneme talebinin doğru kişiye ulaştığını kontrol edin.",
+          "List domain, hosting and analytics accounts. Record the owner, renewal date and access level for each. At handover, sign in with your own account and confirm a test enquiry reaches the right person.",
+        ),
+      },
+    ],
+  },
+];
+
+export const measurement = {
+  settings: pair("Analiz çerezi tercihleri", "Analytics cookie preferences"),
+  accept: pair("Kabul et", "Accept"),
+  reject: pair("Reddet", "Reject"),
+  message: pair(
+    "Sayfa ziyaretlerini, WhatsApp, e-posta ve CV bağlantılarına tıklamaları ölçmek için Google Analytics çerezlerine izin verir misiniz?",
+    "Allow Google Analytics cookies to measure page visits and clicks on WhatsApp, email and CV links?",
+  ),
 };
