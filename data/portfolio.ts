@@ -12,7 +12,8 @@ export const profile = {
   timezone: "Europe/Istanbul",
   githubUrl: "https://github.com/emrekesimemre",
   linkedinUrl: "https://www.linkedin.com/in/emre-kesim/",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://emrekesim.pages.dev",
+  url: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://emrekesim.com.tr")
+    .origin,
 };
 export const socialLinks = [
   { label: "GitHub", url: profile.githubUrl },
@@ -48,7 +49,9 @@ export const dictionary = {
     failed: "Kopyalanamadı",
     cv: "CV İndir",
     send: "E-posta Gönder",
-    status: "Yeni fırsatlara açık",
+    description:
+      "Emre Kesim, Balıkesir merkezli freelance full-stack web geliştirici. Next.js ve React ile geliştirdiğim çok dilli kurumsal siteleri ve web uygulamalarını inceleyin.",
+    status: "İş ve proje fırsatlarına açık",
     heroRole: "Full-Stack Web Geliştirici (Next.js / React)",
     headline:
       "Karmaşık ihtiyaçları hızlı ve anlaşılır web ürünlerine dönüştürüyorum.",
@@ -161,7 +164,9 @@ export const dictionary = {
     failed: "Copy failed",
     cv: "Download CV",
     send: "Send Email",
-    status: "Open to opportunities",
+    description:
+      "Emre Kesim, freelance full-stack web developer based in Balıkesir, Türkiye. Explore my multilingual websites and web applications built with Next.js and React.",
+    status: "Open to roles & projects",
     heroRole: "Full-Stack Web Developer (Next.js / React)",
     headline: "Turning complex needs into fast, clear web products.",
     intro:
@@ -251,6 +256,16 @@ export const dictionary = {
     missing: "Page not found.",
     home: "Back home",
   },
+};
+
+export const lawFirm = {
+  name: pair("Coşkun Dinç Hukuk Bürosu", "Coşkun Dinç Law Firm"),
+  url: "https://www.coskundinchukuk.com/",
+  summary: pair(
+    "Figma tasarımlarından React ve MUI ile hukuk bürosunun sitesini geliştirdim. Makale yönetim panelini Prisma ve MongoDB ile entegre ettim.",
+    "I built the law firm’s website from Figma designs using React and MUI and integrated the article management panel with Prisma and MongoDB.",
+  ),
+  date: "2023",
 };
 
 export const projects = [
@@ -409,7 +424,7 @@ export const projects = [
       "Open Graph",
       "Vercel",
     ],
-    url: "https://baypeyzaj.com",
+    url: "https://www.baypeyzaj.com/",
   },
   {
     id: "hijyen",
@@ -437,20 +452,56 @@ export const projects = [
       "Open the price list on a phone. Return to the home page and check that the call button opens the dialer with the correct number.",
     ),
     stack: ["Next.js", "SEO", "Vercel"],
-    url: "https://hijyenhalitemizleme.com",
+    url: "https://www.hijyenhalitemizleme.com/",
+  },
+  {
+    id: "coskun",
+    freelance: true,
+    name: "Coşkun Dinç Hukuk",
+    role: pair(
+      "Full-stack kurumsal web · İçerik yönetimi",
+      "Full-stack corporate site · Content management",
+    ),
+    year: lawFirm.date,
+    summary: pair(
+      "Next.js App Router, Prisma ve MongoDB ile kurumsal hukuk bürosu web sitesi ve korumalı içerik yönetim paneli geliştirdim.",
+      "Built a law office website and protected content management panel with Next.js App Router, Prisma, and MongoDB.",
+    ),
+    detail: pair(
+      [
+        "Büronun kurumsal sayfaları herkese açık olmalı, makale ve görsel düzenleme işlemleri ise yalnızca yetkili kullanıcılara sunulmalıydı.",
+        "Next.js App Router ile kurumsal arayüzü ve içerik yönetim panelini geliştirdim. Panelde makale listesini, zengin metin editörünü ve görsel yükleme akışını bir araya getirdim.",
+        "Panel erişimini NextAuth.js ile yönettim. Form alanlarını React Hook Form ile doğruladım. Görselleri Cloudinary’ye yükledim ve içerik kayıtlarını Prisma üzerinden MongoDB’ye kaydettim.",
+      ],
+      [
+        "The firm’s public pages needed to be accessible to everyone, while only authorized editors could update articles and images.",
+        "I built the public interface and content management panel with Next.js App Router. The panel combines an article list, a rich text editor and image uploads.",
+        "I managed panel access with NextAuth.js and validated form fields with React Hook Form. I uploaded images to Cloudinary and stored content in MongoDB through Prisma.",
+      ],
+    ),
+    check: pair(
+      "Yetkili bir oturumda zorunlu bir alanı boş bırakıp doğrulama mesajını kontrol et. Alanı doldur, görsel ekle ve kaydı yeniden açarak metinle görseli karşılaştır.",
+      "In an authorized session, leave a required field blank and check the validation message. Complete the field, add an image and reopen the saved entry to verify the text and image.",
+    ),
+    badges: ["Next.js", "Prisma", "MongoDB"],
+    stack: [
+      "Next.js 13 (App Router)",
+      "React 18",
+      "TypeScript",
+      "Tailwind CSS",
+      "MUI v5 (DataGrid)",
+      "MongoDB",
+      "Prisma",
+      "NextAuth.js",
+      "Cloudinary",
+      "React Hook Form",
+      "Jest",
+      "Testing Library",
+    ],
+    url: lawFirm.url,
   },
 ];
 
-// Freelance work listed in the CV only, outside the five selected case studies.
-export const lawFirm = {
-  name: pair("Coşkun Dinç Hukuk Bürosu", "Coşkun Dinç Law Firm"),
-  url: "https://coskundinchukuk.com",
-  summary: pair(
-    "Figma tasarımlarından React ve MUI ile hukuk bürosunun sitesini geliştirdim. Makale yönetim panelini Prisma ve MongoDB ile entegre ettim.",
-    "I built the law firm’s website from Figma designs using React and MUI and integrated the article management panel with Prisma and MongoDB.",
-  ),
-  date: "2023",
-};
 export const experience = [
   {
     company: "Daxap AS",
@@ -521,16 +572,7 @@ export const degree = pair(
   "Anadolu Üniversitesi · İşletme Lisans · 2008–2012",
   "Anadolu University · Bachelor’s in Business Administration · 2008–2012",
 );
-export const education = pair(
-  [
-    degree.tr,
-    "Atatürk Üniversitesi AÖF · İş Sağlığı ve Güvenliği Önlisans · 2021",
-  ],
-  [
-    degree.en,
-    "Atatürk University, Open Education · Associate degree in Occupational Health and Safety · 2021",
-  ],
-);
+export const education = pair([degree.tr], [degree.en]);
 
 export const technologies = [
   {
@@ -568,10 +610,7 @@ export const technologies = [
   },
   {
     id: "browser",
-    title: pair(
-      "Tarayıcı API, Gerçek Zamanlı & Entegrasyon",
-      "Browser APIs, Real-Time Features & Integrations",
-    ),
+    title: pair("Tarayıcı & Entegrasyonlar", "Browser & Integrations"),
     note: pair(
       "Çoklu sekme senkronu, canlı iletişim ve kimlik/ödeme akışları",
       "Cross-tab sync, live messaging, authentication and payments",
@@ -609,3 +648,306 @@ export const technologies = [
     ],
   },
 ] as const;
+
+// These service pages are available in Turkish only.
+export const regions = [
+  { name: "Balıkesir", slug: "balikesir-web-tasarim" },
+  { name: "Manyas", slug: "manyas-web-tasarim" },
+  { name: "Gönen", slug: "gonen-web-tasarim" },
+  { name: "Bandırma", slug: "bandirma-web-tasarim" },
+] as const;
+
+export const serviceAreas = [
+  ...regions.map(({ name }) => name),
+  "Susurluk",
+  "Erdek",
+  "Karacabey",
+];
+
+export const services = {
+  label: "Hizmet Bölgeleri",
+  back: "Portfolyoya dön",
+  portfolio: "Portfolyo",
+  role: "Freelance web geliştirici",
+  contact: "E-posta gönder",
+  whatsapp: "WhatsApp’tan yaz",
+  whatsappUrl: "https://wa.me/905067876301",
+  examples: "Canlı projeler",
+  process: "Nasıl çalışıyorum?",
+  questions: "Sık sorulan sorular",
+  ownership:
+    "Alan adı (domain) ve yönetim erişimi doğrudan sizin adınıza açılır; bana bağımlı kalmazsınız.",
+  steps: [
+    [
+      "İhtiyaç & Kapsam",
+      "Ziyaretçinin sitede ne yapacağını konuşuyoruz. Sayfaları, özellikleri, bütçeyi ve teslim takvimini birlikte netleştiriyoruz.",
+    ],
+    [
+      "Tasarım & Geliştirme",
+      "Önce mobil ekranı tasarlıyorum. İlk taslağı birlikte inceleyip onayınızla geliştiriyor, farklı ekranlarda test ediyorum.",
+    ],
+    [
+      "Domain/Hosting/Yayın",
+      "Alan adını barındırma hesabınıza bağlıyorum. HTTPS bağlantısını, formları ve yönlendirmeleri kontrol edip siteyi yayımlıyorum.",
+    ],
+    [
+      "Search Console & Teslim",
+      "Google Search Console’da siteyi doğruluyor, site haritasını gönderiyorum. Yönetim ekranlarını ve yenileme tarihlerini birlikte gözden geçiriyoruz.",
+    ],
+  ],
+  closing: "Projenizi konuşalım.",
+  message:
+    "İşletmenizi, varsa mevcut sitenizi ve ziyaretçilerin sitede ne yapmasını istediğinizi birkaç cümleyle yazın.",
+};
+
+type RegionalContent = {
+  title: string;
+  description: string;
+  intro: string;
+  examples: [string, string][];
+  faq: [string, string][];
+};
+
+export const regionalContent: Record<
+  (typeof regions)[number]["slug"],
+  RegionalContent
+> = {
+  "balikesir-web-tasarim": {
+    title: "Balıkesir Web Tasarım ve Özel Web Uygulamaları",
+    description:
+      "Manyas merkezli freelance web geliştirici Emre Kesim ile Balıkesir ve çevresinde kurumsal web tasarım, özel web uygulamaları ve teknik SEO desteği.",
+    intro:
+      "Manyas’ta çalışıyorum. Manyas, Gönen, Bandırma, Susurluk, Erdek, Balıkesir Merkez ve komşu Karacabey’de yüz yüze ya da uzaktan görüşerek web siteleri ve özel uygulamalar geliştiriyorum.",
+    examples: [
+      [
+        "Birden çok şubesi olan işletmeler",
+        "Her şubenin adresini, çalışma saatlerini ve sunduğu hizmetleri aynı sitede düzenleyebiliriz.",
+      ],
+      [
+        "Teklif ve talep takibi",
+        "Farklı ilçelerden gelen talepleri ilgili ekibe yönlendiren, durumlarını tek ekranda gösteren bir panel kurabiliriz.",
+      ],
+      [
+        "Mevcut sitenin yenilenmesi",
+        "Tasarımı yenilerken eski bağlantıları eşleştirir, adresi değişen sayfalar için yönlendirme planlarız.",
+      ],
+    ],
+    faq: [
+      [
+        "Balıkesir’de bir web projesi ne kadar sürer?",
+        "İlk görüşmede içeriklerin hazır olup olmadığına ve onay verecek kişilere bakarım. Kurumsal sayfalar için bir yayın tarihi, özel uygulama için de deneme ve teslim tarihleri belirleriz.",
+      ],
+      [
+        "Site ve özel uygulama maliyetleri nasıl hesaplanır?",
+        "Sitede özgün sayfa tasarımları ve dil sayısı, uygulamada ise kullanıcı yetkileri ve mevcut sistemlere bağlantılar belirleyicidir. Tek seferlik geliştirme ile düzenli giderleri ayrı gösteririm.",
+      ],
+      [
+        "Alan adı ve hosting farklı firmalardaysa ne olur?",
+        "İki hesabın da sizde kalması yeterli. Önce mevcut e-posta kayıtlarını kontrol eder, ardından alan adını sitenin yayınlanacağı sunucuya bağlarım.",
+      ],
+      [
+        "Farklı ilçelerdeki şubeler mobil Google aramalarında nasıl bulunur?",
+        "Her şube için doğru adres, telefon ve yol tarifi sunarım. Mobil sayfaların açılışını ve Google’ın hangi adresleri dizine eklediğini kontrol ederim. Arama sırası için garanti veremem.",
+      ],
+      [
+        "Yayından sonra uzaktan destek alabilir miyiz?",
+        "Evet. Birlikte ekran paylaşarak içerik güncellemelerini gösterebilirim. Düzenli bakım veya uygulamaya yeni özellik ekleme işlerini ayrıca planlarız.",
+      ],
+    ],
+  },
+  "manyas-web-tasarim": {
+    title: "Manyas Web Tasarım",
+    description:
+      "Manyas’ta esnaf, işletme ve kurumlar için yerinde görüşme, hızlı teslim planı, mobil uyumlu web tasarım ve Google Haritalar bağlantısı.",
+    intro:
+      "Manyas’ta esnaf, işletme ve kurumlar için mobil uyumlu siteler hazırlıyorum. İş yerinizde buluşup müşterilerinizin en sık sorduğu sorulardan yola çıkarak ilk sayfayı birlikte planlayabiliriz.",
+    examples: [
+      [
+        "Yerinde görüşme",
+        "Dükkânınızda ürünleri, hizmetleri ve müşterilerin sizi nasıl bulduğunu konuşup gerekli metin ve fotoğrafları belirleriz.",
+      ],
+      [
+        "Google Haritalar ile yol tarifi",
+        "Telefondan tek dokunuşla aranabilen bir numara, güncel çalışma saatleri ve doğru konuma açılan bir harita bağlantısı eklerim.",
+      ],
+      [
+        "Hızlı ilk yayın",
+        "Önce tanıtım, hizmetler ve iletişim bilgilerini yayımlayıp ürün kataloğu veya duyuru bölümünü sonra ekleyebiliriz.",
+      ],
+    ],
+    faq: [
+      [
+        "Manyas’ta en hızlı nasıl yayına çıkabiliriz?",
+        "Görüşmeye logonuzu, birkaç fotoğrafı, hizmet listenizi ve iletişim bilgilerinizi hazırlayarak gelebilirsiniz. Önce tek sayfalık sürümün kapsamını ve teslim gününü birlikte belirleriz.",
+      ],
+      [
+        "Küçük bir işletme için fiyatı ne değiştirir?",
+        "Sabit bir hizmet listesiyle sık güncellenen ürün kataloğunun iş yükü farklıdır. Fotoğraf hazırlığı, sayfa sayısı ve içerikleri kendiniz düzenlemek için panel isteyip istemediğiniz fiyatı etkiler.",
+      ],
+      [
+        "Alan adı ve hosting yenilemesini kendim yapabilir miyim?",
+        "Evet. Kayıtları sizin e-postanızla açarız. Hangi hesaptan yenileme yapacağınızı ve ödeme tarihlerini teslimde birlikte kontrol ederiz.",
+      ],
+      [
+        "Telefonla arayanlar Google Haritalar’dan dükkânıma ulaşabilir mi?",
+        "Sitedeki yol tarifi düğmesini işletmenizin Haritalar konumuna bağlar, telefonunuzdan birlikte deneriz. Varsa Google İşletme Profilinizdeki adresle sitedeki adresi karşılaştırırız. Harita sıralamasını Google belirler.",
+      ],
+      [
+        "Çalışma saatlerini veya duyuruları sonradan kim değiştirir?",
+        "Sık değişen bilgiler için basit bir yönetim alanı planlayabilirim. Dilerseniz kullanımını yerinde gösteririm. Seyrek güncellemeler için de ihtiyaç oldukça destek verebilirim.",
+      ],
+    ],
+  },
+  "gonen-web-tasarim": {
+    title: "Gönen Web Tasarım ve Mobil Uyumlu Kurumsal Siteler",
+    description:
+      "Gönen’de ticaret, hizmet ve termal konaklama işletmeleri için mobil öncelikli web tasarım, ürün kataloğu ve rezervasyon talep formları.",
+    intro:
+      "Gönen’de mağazalar, hizmet işletmeleri ve termal konaklama tesisleri için önce telefon ekranını tasarlıyorum. Ziyaretçinin ürünü incelemesini, odayı karşılaştırmasını veya uygunluk sormasını kolaylaştırıyorum.",
+    examples: [
+      [
+        "Termal tesis ve konaklama",
+        "Oda fotoğraflarını, pakete dahil hizmetleri ve giriş koşullarını tarih seçilebilen bir talep formuyla bir araya getirebiliriz.",
+      ],
+      [
+        "Mağaza ve üretici kataloğu",
+        "Ziyaretçi, ilgilendiği ürünü telefonda büyütüp ürün koduyla birlikte fiyat sorabilir.",
+      ],
+      [
+        "Yerel hizmetler",
+        "Hizmet kapsamını ve randevu saatlerini aynı sayfada gösterip arama düğmesini kolay erişilen bir yere koyarım.",
+      ],
+    ],
+    faq: [
+      [
+        "Sezon başlamadan tesis sitesini yayımlayabilir miyiz?",
+        "Hedef tarihten geriye doğru oda bilgileri, fotoğraflar ve form testleri için takvim çıkarırız. Önce tanıtım ve talep formunu yayımlayıp rezervasyon sistemi bağlantısını ikinci aşamaya bırakabiliriz.",
+      ],
+      [
+        "Rezervasyon özelliği maliyeti nasıl etkiler?",
+        "Tarih ve kişi sayısını e-postayla ileten bir form daha az geliştirme gerektirir. Anlık doluluk, fiyat ve ödeme için kullandığınız rezervasyon sisteminin bağlantı ve lisans koşullarına da bakarım.",
+      ],
+      [
+        "Mevcut alan adını ve hosting hesabını kullanabilir miyiz?",
+        "Evet. Hesaplar işletmenizde kalır. Altyapının yeni siteyi destekleyip desteklemediğini ve rezervasyon e-postalarının nasıl yönlendirildiğini yayından önce kontrol ederim.",
+      ],
+      [
+        "Oda ve ürün fotoğrafları mobil hızı ve Google görünürlüğünü nasıl etkiler?",
+        "Büyük dosyalar sayfayı yavaşlatabilir. Görselleri ekran boyutuna göre sunar, açıklayıcı metinlerle eşleştiririm. Google’ın oda veya ürün sayfalarını tarayabildiğini Search Console’dan kontrol ederim.",
+      ],
+      [
+        "Paket ve fiyat değişiklikleri için destek veriyor musunuz?",
+        "Evet. Sezonluk paketleri yönetebileceğiniz bir ekran hazırlayabilirim. İsterseniz yayın öncesi fiyat, tarih ve talep formu kontrollerini birlikte yaparız.",
+      ],
+    ],
+  },
+  "bandirma-web-tasarim": {
+    title: "Bandırma Web Tasarım ve Web Uygulama Geliştirme",
+    description:
+      "Bandırma’da sanayi, lojistik, hukuk ve danışmanlık firmaları için hızlı, çok dilli kurumsal web siteleri ve işletmeye özel web uygulamaları.",
+    intro:
+      "Bandırma’da büyüyen işletmeler için hızlı açılan, çok dilli kurumsal siteler geliştiriyorum. Teklif toplama ve iş takibi gibi süreçler için ekibinizin kullandığı sistemlere bağlanan özel web uygulamaları hazırlıyorum.",
+    examples: [
+      [
+        "Sanayi ve üretim",
+        "Ürünleri teknik özelliklerine göre filtreleyen, doğru dildeki teknik çizime veya kataloğa ulaşmayı kolaylaştıran sayfalar tasarlarım.",
+      ],
+      [
+        "Lojistik ve operasyon",
+        "Yük türü, çıkış noktası ve teslim yerini içeren teklif taleplerini ekibinizin takip edebileceği bir panele aktarabiliriz.",
+      ],
+      [
+        "Hukuk ve danışmanlık",
+        "Ekip profilleri, çalışma alanları ve yayınlar için sade, klavyeyle gezilebilen ve farklı dillerde okunabilen bir yapı kurarım.",
+      ],
+    ],
+    faq: [
+      [
+        "Çok dilli bir kurumsal site ne kadar sürede hazırlanır?",
+        "Önce bir ürün veya hizmet sayfasını iki dilde onaylarız. Kalan içeriklerin çeviri takvimi ve teknik doküman sayısına göre yayın tarihini belirleriz.",
+      ],
+      [
+        "Teklif paneli ve entegrasyonlar bütçeyi nasıl etkiler?",
+        "Basit bir talep formuyla farklı departmanların onay verdiği bir panelin kapsamı değişir. Kullanıcı rolleri, aktarılacak kayıtlar ve mevcut yazılımın bağlantı seçenekleri üzerinden teklif hazırlarım.",
+      ],
+      [
+        "Alan adı ve sunucu yönetimini bilgi işlem ekibi devralabilir mi?",
+        "Evet. Alan adı, hosting ve yayın hesapları şirketinizin kontrolünde kalır. Erişim yetkilerini ve sürüm yayımlama adımlarını ekibinizle birlikte gözden geçiririm.",
+      ],
+      [
+        "Google doğru dildeki sayfayı mobilde nasıl bulur?",
+        "Her dil için ayrı adresler ve sayfaların dil eşleşmelerini gösteren hreflang etiketleri kullanırım. Mobil menüyü ve doküman erişimini test eder, dizine eklenme durumunu dil bazında izlerim.",
+      ],
+      [
+        "Uygulama tesliminden sonra bakım nasıl işler?",
+        "Yayın sonrası güncelleme, hata takibi ve dış sistemlerdeki değişiklikler için destek kapsamını birlikte belirleriz. Yeni rapor veya iş akışlarını ayrı bir geliştirme olarak planlarız.",
+      ],
+    ],
+  },
+};
+
+export const privacyLinks = pair(
+  { label: "Gizlilik ve KVKK", href: "/gizlilik/" },
+  { label: "Privacy notice", href: "/privacy/" },
+);
+
+export const privacy = {
+  title: pair(
+    "Gizlilik ve KVKK Aydınlatma Metni",
+    "Privacy notice under Turkish data protection law",
+  ),
+  introduction: pair(
+    `Bu portfolyonun veri sorumlusu benim, ${profile.name}. Siteyi ziyaret ettiğinizde veya bana ulaştığınızda kişisel verilerinizi nasıl işlediğimi aşağıda açıklıyorum.`,
+    `I’m ${profile.name}, the data controller for this portfolio. This notice explains how I process personal data when you visit the site or contact me.`,
+  ),
+  back: pair("Portfolyoya dön", "Back to portfolio"),
+  analytics: pair("Ziyaret istatistikleri", "Visitor statistics"),
+  enabled: pair(
+    "Hangi sayfaların kullanıldığını ve ne kadar hızlı açıldığını anlamak için Cloudflare Web Analytics kullanıyorum. Tarayıcınız sayfa adresi, yönlendiren sayfa, tarayıcı bilgisi ve yükleme sürelerini otomatik olarak Cloudflare’a iletir. Bu ölçüm çerez veya yerel depolama kullanmaz. Kişisel veri işlendiği ölçüde hukuki sebep, haklarınıza zarar vermeden siteyi iyileştirmeye yönelik meşru menfaatimdir (KVKK m. 5/2-f).",
+    "I use Cloudflare Web Analytics to understand page usage and loading speed. Your browser automatically sends page and referrer URLs, browser information and load times to Cloudflare. This measurement uses neither cookies nor local storage. To the extent personal data is processed, I rely on my legitimate interest in improving the site without harming your rights (KVKK Article 5(2)(f)).",
+  ),
+  disabled: pair(
+    "Bu sürümde siteye eklenmiş bir ziyaretçi ölçüm betiği çalışmıyor.",
+    "This version of the site does not run a visitor analytics script.",
+  ),
+  sections: [
+    {
+      heading: pair("Siteye erişim ve güvenlik", "Access and security"),
+      body: pair(
+        "Siteyi açtığınızda tarayıcınız IP adresinizi, istediğiniz sayfanın adresini ve tarayıcı bilgilerini otomatik olarak barındırma sağlayıcısı Cloudflare’a gönderir. Bu bilgiler ve istek zamanı, sayfaları iletmek ve kötüye kullanımı önlemek için işlenir. Hukuki sebep, temel hak ve özgürlüklerinize zarar vermemek kaydıyla siteyi güvenli ve erişilebilir tutmaktaki meşru menfaatimdir (KVKK m. 5/2-f).",
+        "When you visit, your browser automatically sends your IP address, the requested URL and browser information to Cloudflare, the hosting provider. These details and the request time are processed to deliver pages and prevent abuse. I rely on my legitimate interest in keeping the site available and secure, provided your fundamental rights and freedoms are protected (KVKK Article 5(2)(f)).",
+      ),
+    },
+    {
+      heading: pair("Çerezler ve tercihler", "Cookies and preferences"),
+      body: pair(
+        "Site reklam çerezi kullanmaz. Dil ve tema seçimlerinizi hatırlamak için tarayıcınızın yerel depolama alanında lang ve theme değerleri tutulur. Bu tercihleri tarayıcınızdan site verilerini temizleyerek silebilirsiniz.",
+        "The site does not use advertising cookies. It stores your language and theme choices in your browser’s local storage under lang and theme. You can remove them by clearing site data in your browser.",
+      ),
+    },
+    {
+      heading: pair("E-posta ve WhatsApp", "Email and WhatsApp"),
+      body: pair(
+        "İletişim bağlantıları e-posta uygulamanızı veya WhatsApp’ı açar. Mesaj gönderirseniz paylaştığınız ad, e-posta adresi veya telefon numarası ve mesaj içeriğini elektronik ortamda alırım. Teklif hazırlamak ve proje koşullarını görüşmek için sözleşmenin kurulması veya ifasıyla doğrudan ilgili verileri işlerim (KVKK m. 5/2-c). Diğer sorularınızı yanıtlamak için haklarınıza zarar vermemek kaydıyla meşru menfaatime dayanırım (m. 5/2-f).",
+        "Contact links open your email app or WhatsApp. If you send a message, I receive the name, email address or phone number and message content you provide electronically. I process information directly necessary to prepare a quote, discuss terms or carry out our contract (KVKK Article 5(2)(c)). I rely on my legitimate interest in answering other enquiries where this does not harm your rights (Article 5(2)(f)).",
+      ),
+    },
+    {
+      heading: pair(
+        "Hizmet sağlayıcılar ve saklama",
+        "Providers and retention",
+      ),
+      body: pair(
+        "Mesajların iletilmesi ve saklanması için seçtiğiniz kanala göre Google (Gmail) veya WhatsApp verileri işleyebilir. Bu sağlayıcılar ve Cloudflare yurt dışındaki sunucuları kullanabilir. Dış bağlantıları açtığınızda ilgili sitenin gizlilik koşulları geçerlidir. Yazışmaları talebinizi veya projeyi yürütmek ve varsa yasal saklama yükümlülüklerini karşılamak için gereken süreyle saklarım.",
+        "Depending on your choice of channel, Google (Gmail) or WhatsApp may process data to deliver and store messages. These providers and Cloudflare may use servers outside Türkiye. External sites apply their own privacy policies. I retain correspondence for as long as needed to handle your enquiry or project and meet applicable legal retention obligations.",
+      ),
+    },
+    {
+      heading: pair("Haklarınız ve başvuru", "Your rights and requests"),
+      body: pair(
+        "KVKK’nın 11. maddesi uyarınca verilerinizin işlenip işlenmediğini öğrenebilir, bilgi isteyebilir, işleme amacını ve bu amaca uygun kullanılıp kullanılmadığını, yurt içinde ve dışında aktarıldığı kişileri öğrenebilirsiniz. Eksik veya yanlış verilerin düzeltilmesini, kanuni koşullar oluştuğunda silinmesini veya yok edilmesini ve bu işlemlerin alıcılara bildirilmesini isteyebilirsiniz. Yalnızca otomatik analizle aleyhinize çıkan sonuçlara itiraz edebilir, hukuka aykırı işleme nedeniyle uğradığınız zararın giderilmesini talep edebilirsiniz. Sorularınız ve başvuru yolları hakkında bilgi almak için bana yazabilirsiniz.",
+        "Under Article 11 of the Turkish Personal Data Protection Law (KVKK), you may ask whether I process your data, request information, check the purpose and use, and identify recipients in Türkiye and abroad. You may request corrections, deletion or destruction where legal conditions are met, and notification of these actions to recipients. You may object to adverse results based solely on automated analysis and seek compensation for damage caused by unlawful processing. Contact me with questions or for information about submitting a request.",
+      ),
+    },
+  ],
+};

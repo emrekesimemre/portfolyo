@@ -14,17 +14,21 @@ import { Commands, CopyButton } from "./Controls";
 import { usePortfolio } from "./LanguageProvider";
 
 function IstanbulClock() {
-  const [time, setTime] = useState("--:--:--");
+  const [time, setTime] = useState("--:--");
   useEffect(() => {
     const formatter = new Intl.DateTimeFormat("en-GB", {
       timeZone: profile.timezone,
-      timeStyle: "medium",
+      timeStyle: "short",
       hourCycle: "h23",
     });
-    const tick = () => setTime(formatter.format(new Date()));
+    let timer: number;
+    function tick() {
+      const now = new Date();
+      setTime(formatter.format(now));
+      timer = window.setTimeout(tick, 60_000 - (now.getTime() % 60_000));
+    }
     tick();
-    const timer = setInterval(tick, 1000);
-    return () => clearInterval(timer);
+    return () => window.clearTimeout(timer);
   }, []);
   return (
     <time title={profile.timezone}>

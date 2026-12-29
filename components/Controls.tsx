@@ -1,15 +1,15 @@
 "use client";
 import { useId, useLayoutEffect, useRef, useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Check, Copy, Link2, Moon, Sun, X } from "lucide-react";
+import { Check, Copy, Link2, X } from "lucide-react";
 import { copyText, usePortfolio } from "./LanguageProvider";
+import { ThemeButton } from "./ThemeButton";
 import { spring } from "./motion";
 import { profile } from "@/data/portfolio";
 
 export function Preferences() {
   const { t, lang, setLanguage, toggleTheme, dark } = usePortfolio();
   const id = useId();
-  const label = dark ? t.light : t.dark;
   return (
     <>
       <div className="languages" role="group" aria-label={t.language}>
@@ -26,15 +26,7 @@ export function Preferences() {
           </button>
         ))}
       </div>
-      <button
-        className="icon theme"
-        aria-label={label}
-        title={label}
-        onClick={toggleTheme}
-      >
-        <Moon className="moon" />
-        <Sun className="sun" />
-      </button>
+      <ThemeButton lang={lang} dark={dark} toggleTheme={toggleTheme} />
     </>
   );
 }

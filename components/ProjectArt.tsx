@@ -14,7 +14,7 @@ export function ProjectArt({
   id: string;
   detail?: boolean;
 }) {
-  if (id === "mentor" || id === "bay" || id === "hijyen") {
+  if (id !== "daxap" && id !== "vip") {
     const extension = detail ? ".jpg" : ".webp";
     return (
       <div className={"preview site-preview " + id} aria-hidden="true">

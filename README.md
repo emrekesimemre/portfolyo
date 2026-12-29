@@ -13,10 +13,16 @@ Deneyim bölümü ve komut menüsü her iki dilde de `public/emre-kesim-resume.p
 
 ## Yayın
 
-Vercel veya Cloudflare Pages üzerinde derleme komutu olarak `npm run build`, çıktı dizini olarak `out` kullan. `NEXT_PUBLIC_SITE_URL` değişkenini yayın adresine ayarla. Kanonik adres, paylaşım görselinin URL’si, site haritası ve robots.txt bu değeri kullanır. Ayarlanmazsa varsayılan adres `https://emrekesim.pages.dev` olur.
+Vercel veya Cloudflare Workers Static Assets üzerinde derleme komutu olarak `npm run build`, çıktı dizini olarak `out` kullan. `NEXT_PUBLIC_SITE_URL` değişkenini yayın adresine ayarla. Kanonik adres, paylaşım görselinin URL’si, site haritası ve robots.txt bu değeri kullanır. Ayarlanmazsa varsayılan adres `https://emrekesim.com.tr` olur.
+
+Cloudflare Workers için `wrangler.jsonc` doğrudan `./out` klasörünü kullanır. Derlemeden sonra `npx wrangler dev` ile temiz URL’leri ve 404 sayfasını yerelde kontrol edebilirsin.
 
 Canlı Senkron demosunda aynı origin üzerindeki iki sekmeyi kullan. Kopyalama için HTTPS veya localhost tercih et.
 
-## Vercel Web Analytics
+## Ölçüm ve gizlilik
 
-Vercel panelinde projenin Analytics sekmesinden Web Analytics’i etkinleştir. Kök yerleşim, `@vercel/analytics/next` bileşenini yalnızca `VERCEL_ENV=production` ile derlendiğinde yükler. Yerel geliştirme, önizleme ve Cloudflare Pages derlemelerinde ziyaret kaydı yapılmaz. Vercel’de üretim yayını sonrasında tarayıcı ağ panelinde Analytics betiğini ve sayfa görüntüleme isteğini doğrula.
+Cloudflare Web Analytics için panelde manuel kurulum seç. Yalnızca herkese açık site belirtecini (betikteki `token`) üretim derlemesinin `NEXT_PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN` değişkenine koy. Hesap API anahtarını kullanma. Aynı ölçümü iki kez yüklememek için otomatik betik eklemeyi kapalı tut. Değişiklikten sonra yeniden derle ve yayımla. Değişken yoksa uygulama analiz betiği yüklemez. Yayında tarayıcının ağ panelinde `beacon.min.js` ve `/cdn-cgi/rum` isteklerini kontrol et.
+
+Search Console için alan adı sahipliğini Google’ın verdiği DNS TXT kaydıyla doğrula ve `sitemap.xml` gönder. Bu yöntem için tarayıcı betiği gerekmez.
+
+Yayın öncesi `/gizlilik/` ve `/privacy/` metinlerini gerçek hizmet sağlayıcıları, saklama uygulamaları, hukuki dayanaklar ve yurt dışına aktarım koşullarıyla karşılaştır. Çerez ve ölçüm ayarları değişirse iki metni de güncelle.

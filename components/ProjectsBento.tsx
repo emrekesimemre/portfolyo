@@ -26,21 +26,15 @@ export default function ProjectsBento() {
             <sup>{String(projects.length).padStart(2, "0")}</sup>
           </h2>
         </div>
-        <div className="bento grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12">
+        <div className="bento grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
           {projects.map((p, i) => (
-            <article
-              className={
-                "project " + (i < 3 ? "lg:col-span-4" : "lg:col-span-6")
-              }
-              key={p.id}
-              onMouseMove={spotlight}
-            >
+            <article className="project" key={p.id} onMouseMove={spotlight}>
               <ProjectArt id={p.id} />
               <div className="project-info">
                 <h3>{p.name}</h3>
                 <div className="meta">{p.role[lang]}</div>
                 <p>{p.summary[lang]}</p>
-                <Tags items={p.stack.slice(0, 3)} />
+                <Tags items={p.badges ?? p.stack.slice(0, 3)} />
                 <div className="project-actions">
                   <button
                     className="case-trigger"

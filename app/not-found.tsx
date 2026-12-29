@@ -1,8 +1,16 @@
 "use client";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import { usePortfolio } from "@/components/LanguageProvider";
+import { LanguageProvider, usePortfolio } from "@/components/LanguageProvider";
 export default function NotFound() {
+  return (
+    <LanguageProvider>
+      <MissingPage />
+    </LanguageProvider>
+  );
+}
+
+function MissingPage() {
   const { t } = usePortfolio();
   return (
     <main className="missing wrap">

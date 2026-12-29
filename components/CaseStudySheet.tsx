@@ -32,7 +32,10 @@ export default function CaseStudySheet({ index }: { index: number }) {
         >
           <ProjectArt id={project.id} detail />
           <h2 aria-live="polite">{project.name}</h2>
-          <p>{project.role[lang]}</p>
+          <p>
+            {project.role[lang]}
+            {project.year && " · " + project.year}
+          </p>
           {project.detail[lang].map((text, i) => (
             <div key={i}>
               <h3>{t.parts[i]}</h3>

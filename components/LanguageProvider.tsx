@@ -3,6 +3,7 @@ import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { MotionConfig } from "framer-motion";
 import { dictionary, profile, type Language } from "@/data/portfolio";
 import { demoLink, projectLink, readSelection } from "./portfolioLinks";
+import { useTheme } from "./ThemeButton";
 import { ease } from "./motion";
 
 type Overlay = "menu" | "commands" | number | null;
@@ -52,7 +53,7 @@ export async function copyText(value: string) {
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLang] = useState<Language>("tr");
-  const [dark, setDark] = useState(false);
+  const { dark, toggleTheme } = useTheme();
   const [overlay, setOverlay] = useState<Overlay>(null);
   const [tab, selectTab] = useState(0);
   const [notice, setNotice] = useState("");
@@ -64,13 +65,6 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     setLang(value);
     try {
       localStorage.setItem("lang", value);
-    } catch {}
-  }
-  function toggleTheme() {
-    const next = document.documentElement.classList.toggle("dark");
-    setDark(next);
-    try {
-      localStorage.setItem("theme", next ? "dark" : "light");
     } catch {}
   }
   function open(value: Overlay) {
@@ -125,14 +119,6 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     timer.current = window.setTimeout(() => setNotice(""), 2000);
   }
   useEffect(() => {
-    const system = matchMedia("(prefers-color-scheme: dark)");
-    function followSystem() {
-      try {
-        if (localStorage.getItem("theme")) return;
-      } catch {}
-      document.documentElement.classList.toggle("dark", system.matches);
-      setDark(system.matches);
-    }
     function restore() {
       const { project, demo } = readSelection();
       setOverlay(project >= 0 ? project : null);
@@ -141,7 +127,6 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     window.addEventListener("popstate", restore);
     let alignFrame: number;
     const frame = requestAnimationFrame(() => {
-      setDark(document.documentElement.classList.contains("dark"));
       try {
         if (localStorage.getItem("lang") === "en") setLanguage("en");
       } catch {}
@@ -159,12 +144,11 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
         });
       }
     });
-    system.addEventListener("change", followSystem);
     return () => {
+      document.documentElement.lang = "tr";
       window.removeEventListener("popstate", restore);
       cancelAnimationFrame(frame);
       cancelAnimationFrame(alignFrame);
-      system.removeEventListener("change", followSystem);
       window.clearTimeout(timer.current);
     };
   }, []);

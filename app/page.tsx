@@ -6,18 +6,36 @@ import Experience from "@/components/Experience";
 import TechStack from "@/components/TechStack";
 import Footer from "@/components/Footer";
 import CommandPalette from "@/components/CommandPalette";
-import { profile, socialLinks } from "@/data/portfolio";
+import { LanguageProvider } from "@/components/LanguageProvider";
+import {
+  profile,
+  serviceAreas,
+  regionalContent,
+  regions,
+  socialLinks,
+} from "@/data/portfolio";
 
 export const metadata = { alternates: { canonical: "/" } };
 
 const person = {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": profile.url + "/#person",
   name: profile.name,
-  url: profile.url,
+  url: profile.url + "/",
   jobTitle: profile.role,
   email: profile.email,
   sameAs: socialLinks.map((link) => link.url),
+  makesOffer: {
+    "@type": "Offer",
+    itemOffered: {
+      "@type": "Service",
+      name: regionalContent[regions[0].slug].title,
+      url: `${profile.url}/${regions[0].slug}/`,
+      areaServed: serviceAreas,
+      provider: { "@id": profile.url + "/#person" },
+    },
+  },
   address: {
     "@type": "PostalAddress",
     addressLocality: profile.city,
@@ -26,7 +44,7 @@ const person = {
 };
 export default function Home() {
   return (
-    <>
+    <LanguageProvider>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -43,6 +61,6 @@ export default function Home() {
       </main>
       <Footer />
       <CommandPalette />
-    </>
+    </LanguageProvider>
   );
 }

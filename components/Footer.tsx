@@ -2,10 +2,12 @@
 import { ArrowUpRight, ArrowUp } from "lucide-react";
 import { profile, socialLinks } from "@/data/portfolio";
 import { Commands, Preferences, CopyButton } from "./Controls";
+import PrivacyLink from "./PrivacyLink";
+import RegionLinks from "./RegionLinks";
 import { usePortfolio } from "./LanguageProvider";
 
 export default function Footer() {
-  const { t } = usePortfolio();
+  const { t, lang } = usePortfolio();
   return (
     <footer id="contact" tabIndex={-1} className="wrap">
       <h2>{t.closing}</h2>
@@ -17,12 +19,14 @@ export default function Footer() {
         </a>
       </div>
       <div className="footline">
-        <span>
+        <div>
           © {profile.year} {profile.name}
-        </span>
-        <span>
+          <PrivacyLink lang={lang} />
+        </div>
+        <div className="location">
           {profile.city}, {profile.country}
-        </span>
+          {lang === "tr" && <RegionLinks />}
+        </div>
         <div className="social-links">
           {socialLinks.map(({ label, url }) => (
             <a key={label} href={url} target="_blank" rel="noopener noreferrer">

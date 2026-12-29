@@ -67,7 +67,7 @@ ${experience
   .join("")}
 <h2>${lang === "tr" ? "Freelance Projeler" : "Freelance Projects"}</h2>
 ${projects
-  .filter((p) => p.freelance && p.url)
+  .filter((p) => p.freelance && p.url && p.url !== lawFirm.url)
   .map(
     (p) =>
       `<article><h3><time>${escape(p.role[lang])}</time>${link(p.url, p.name)}</h3><p>${escape(p.summary[lang])}</p></article>`,

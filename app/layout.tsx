@@ -1,7 +1,7 @@
-import { Analytics } from "@vercel/analytics/next";
+import Script from "next/script";
+import { analyticsToken } from "./analytics";
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
-import { LanguageProvider } from "@/components/LanguageProvider";
 import { dictionary, profile } from "@/data/portfolio";
 import "./globals.css";
 
@@ -11,7 +11,7 @@ const mono = JetBrains_Mono({
   variable: "--jetbrains",
 });
 const title = `${profile.name} — ${profile.role}`;
-const description = dictionary.tr.intro;
+const description = dictionary.tr.description;
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.url),
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     description,
     images: [{ url: "/share.png", width: 1200, height: 630, alt: title }],
     type: "profile",
-    url: profile.url,
+    url: profile.url + "/",
     locale: "tr_TR",
   },
   robots: { index: true, follow: true },
@@ -46,6 +46,7 @@ export default function RootLayout({
   return (
     <html
       lang="tr"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${sans.variable} ${mono.variable}`}
     >
@@ -53,8 +54,14 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: initTheme }} />
       </head>
       <body>
-        <LanguageProvider>{children}</LanguageProvider>
-        {process.env.VERCEL_ENV === "production" && <Analytics />}
+        {children}
+        {analyticsToken && (
+          <Script
+            type="module"
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon={JSON.stringify({ token: analyticsToken })}
+          />
+        )}
       </body>
     </html>
   );

@@ -734,6 +734,10 @@ svg.tick {
 .typing i:nth-child(2) {
   opacity: 0.85;
 }
+.coskun {
+  --tint: #f1dfe6;
+  --detail: #8b485c;
+}
 .hijyen {
   --tint: #d4eeef;
   --detail: #258893;
@@ -1486,19 +1490,6 @@ body:has(dialog[open]) {
   }
 }
 
-@media (min-width: 48rem) and (max-width: 63.999rem) {
-  .bento .project:last-child {
-    grid-column: 1/-1;
-    flex-direction: row;
-  }
-  .bento .project:last-child .preview {
-    width: 44%;
-    height: auto;
-  }
-  .bento .project:last-child .project-info {
-    padding-right: 60px;
-  }
-}
 .lab-summary {
   margin-top: 12px;
 }
@@ -1812,6 +1803,17 @@ body:has(dialog[open]) {
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .tech-card:hover {
     transform: translateY(-2px);
+  }
+}
+@media (min-width: 1081px) {
+  .tech-card {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+  .tech-card ul {
+    align-content: start;
   }
 }
 @media (max-width: 1080px) {
@@ -2198,4 +2200,51 @@ body:has(dialog[open]) {
   .btn:active {
     transform: none;
   }
+}
+
+.region-links {
+  font-size: 12px;
+  line-height: 2;
+  color: var(--muted);
+}
+.region-links span {
+  white-space: nowrap;
+}
+.region-links a {
+  display: inline-block;
+  text-underline-offset: 3px;
+}
+.region-links a:is(:hover, :focus-visible, [aria-current]) {
+  text-decoration: underline;
+  color: var(--ink);
+}
+@media (min-width: 761px) and (max-width: 1090px) {
+  .footline {
+    flex-wrap: wrap;
+  }
+  .footline .location {
+    order: 1;
+    width: 100%;
+  }
+}
+@media (max-width: 760px) {
+  .footline:has(.region-links) {
+    justify-content: center;
+    row-gap: 12px;
+  }
+  .footline .location:has(.region-links) {
+    width: 100%;
+  }
+}
+
+.privacy-link {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 2;
+  text-underline-offset: 3px;
+}
+.privacy-link:hover {
+  color: var(--ink);
+  text-decoration: underline;
 }
