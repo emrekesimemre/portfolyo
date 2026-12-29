@@ -1,4 +1,4 @@
-import Script from "next/script";
+import WebAnalytics from "@/components/WebAnalytics";
 import { analyticsToken } from "./analytics";
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
@@ -56,11 +56,7 @@ export default function RootLayout({
       <body>
         {children}
         {analyticsToken && (
-          <Script
-            type="module"
-            src="https://static.cloudflareinsights.com/beacon.min.js"
-            data-cf-beacon={JSON.stringify({ token: analyticsToken })}
-          />
+          <WebAnalytics token={analyticsToken} origin={profile.url} />
         )}
       </body>
     </html>

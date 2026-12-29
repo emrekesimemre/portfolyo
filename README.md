@@ -21,7 +21,9 @@ Canlı Senkron demosunda aynı origin üzerindeki iki sekmeyi kullan. Kopyalama 
 
 ## Ölçüm ve gizlilik
 
-Cloudflare Web Analytics için panelde manuel kurulum seç. Yalnızca herkese açık site belirtecini (betikteki `token`) üretim derlemesinin `NEXT_PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN` değişkenine koy. Hesap API anahtarını kullanma. Aynı ölçümü iki kez yüklememek için otomatik betik eklemeyi kapalı tut. Değişiklikten sonra yeniden derle ve yayımla. Değişken yoksa uygulama analiz betiği yüklemez. Yayında tarayıcının ağ panelinde `beacon.min.js` ve `/cdn-cgi/rum` isteklerini kontrol et.
+Cloudflare Web Analytics için panelde manuel kurulum seç ve otomatik betik eklemeyi kapalı tut. Uygulama yalnızca üretim derlemesinde, adres çubuğundaki kök adres `profile.url` ile eşleştiğinde ölçüm yapar. Yerel önizleme ve `workers.dev` trafiği ölçülmez.
+
+`app/analytics.ts` içinde Cloudflare’ın herkese açık site belirteci bulunur. Bunu değiştirmek için derleme sırasında `NEXT_PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN` tanımla. Boş değer ölçümü kapatır. Hesap API anahtarı kullanma. Değişiklikten sonra yeniden derle ve yayımla. Yayında tarayıcının ağ panelinde `beacon.min.js` ve `/cdn-cgi/rum` isteklerini kontrol et.
 
 Search Console için alan adı sahipliğini Google’ın verdiği DNS TXT kaydıyla doğrula ve `sitemap.xml` gönder. Bu yöntem için tarayıcı betiği gerekmez.
 
