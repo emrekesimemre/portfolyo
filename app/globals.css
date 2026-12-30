@@ -628,18 +628,19 @@ sup {
 }
 .portal-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: 8px;
   padding: 14px;
 }
 .portal-grid > div {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  align-items: center;
+  gap: 14px;
   background: #edf3ff;
-  padding: 10px 12px;
+  padding: 8px 12px;
   border-radius: 10px;
 }
-.portal-grid .lines {
-  margin-top: 8px;
-}
+
 .chat-window {
   top: 57px;
   right: 0;

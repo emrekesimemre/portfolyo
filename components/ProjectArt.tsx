@@ -3,7 +3,6 @@ import {
   Building2,
   MessagesSquare,
   ShieldCheck,
-  Users,
   Video,
   GraduationCap,
 } from "lucide-react";
@@ -47,7 +46,7 @@ export function ProjectArt({
                 <strong>Bloomlet</strong>
               </div>
               <div className="portal-grid">
-                {[GraduationCap, Users, Building2, ShieldCheck].map((Icon, i) => (
+                {[GraduationCap, Building2, ShieldCheck].map((Icon, i) => (
                   <div key={i}>
                     <Icon />
                     <div className="lines" />

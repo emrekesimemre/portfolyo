@@ -272,6 +272,11 @@ export const lawFirm = {
   date: "2023",
 };
 
+const bloomletScope = pair(
+  "Bloomlet’te öğrenci, üniversite organizasyonu (mentorluk akışları dahil) ve admin taraflarında React ve TypeScript ile özellikler ve kullanıcı akışları geliştirdim.",
+  "In Bloomlet, I built features and user flows for students, university organizations and admins using React and TypeScript. My work with university organizations included mentoring workflows.",
+);
+
 const daxapQuality = pair(
   "Vitest ve Testing Library ile yazılmış yaklaşık 890 testin bakımını üstlendim.",
   "I maintained around 890 tests written with Vitest and Testing Library.",
@@ -286,24 +291,24 @@ export const projects = [
       "Frontend Developer · EdTech & LegalTech",
     ),
     summary: pair(
-      "Bloomlet’in dört portalında çalıştım. Çalışma gruplarına canlı sohbet ekledim ve Vipps ödemelerini entegre ettim. Time4Kids’te aile hukuku süreçleri için iletişim ekranlarını geliştirdim.",
-      "I worked across four Bloomlet portals, added live chat for study groups and integrated Vipps payments. At Time4Kids, I improved messaging screens for family law cases.",
+      "Bloomlet’te mentorluk akışları geliştirdim, çalışma gruplarına canlı sohbet ekledim ve Vipps ödemelerini entegre ettim. Time4Kids’te aile hukuku süreçleri için iletişim ekranlarını geliştirdim.",
+      "In Bloomlet, I built mentoring workflows, added live chat for study groups and integrated Vipps payments. At Time4Kids, I improved messaging screens for family law cases.",
     ),
     badges: ["React 18", "TypeScript", "Socket.io"],
     headings: pair(
-      ["Bloomlet’te dört portal", "Giriş, ödeme ve canlı sohbet", "Birden çok sekme, tek yenileme isteği", "Time4Kids’te iletişim", "Test bakımı"],
-      ["Four Bloomlet portals", "Sign-in, payments and live chat", "Multiple tabs, one refresh request", "Messaging in Time4Kids", "Test maintenance"],
+      ["Bloomlet’te kullanıcı akışları", "Giriş, ödeme ve canlı sohbet", "Birden çok sekme, tek yenileme isteği", "Time4Kids’te iletişim", "Test bakımı"],
+      ["Bloomlet user flows", "Sign-in, payments and live chat", "Multiple tabs, one refresh request", "Messaging in Time4Kids", "Test maintenance"],
     ),
     detail: pair(
       [
-        "Bloomlet’te (Readle) öğrenci, mentor, kurum ve yönetici portallarının arayüzlerini React ve TypeScript ile geliştirdim.",
+        bloomletScope.tr,
         "Kullanıcıların kurum hesaplarıyla oturum açabilmesi için Feide SSO’yu, ödemeler için Vipps’i entegre ettim. Çalışma gruplarına Stream Chat ile gerçek zamanlı mesajlaşma ekledim.",
         "Aynı hesap birkaç sekmede açıkken HTTP istekleri, Socket.io ve RTK Query aynı anda JWT yenilemeyi tetikleyebiliyordu. Yenileme işlemini tek merkezde topladım. Web Locks API ile aynı anda yalnızca bir sekmenin istek göndermesini sağladım. Güncel oturum bilgisini BroadcastChannel üzerinden diğer sekmelere ilettim.",
         "Time4Kids, aile hukuku süreçlerinde güvenli iletişim için kullanılıyor. Bu üründe mesajlaşma ekranlarının arayüzünü iyileştirdim.",
         daxapQuality.tr,
       ],
       [
-        "At Bloomlet (Readle), I built interfaces for the student, mentor, organization and admin portals using React and TypeScript.",
+        bloomletScope.en,
         "I integrated Feide SSO for institutional sign-in and Vipps for payments. I also added real-time messaging to study groups using Stream Chat.",
         "With several tabs open, HTTP requests, Socket.io and RTK Query could all trigger JWT refreshes at once. I centralized refresh handling and used the Web Locks API to let only one tab send a request at a time. I then shared the updated session with the other tabs via BroadcastChannel.",
         "Time4Kids supports secure communication in family law cases. I improved the platform’s messaging interfaces.",
@@ -528,19 +533,19 @@ export const experience = [
     role: "Frontend Developer · Remote",
     date: pair("Mar 2025 – Eki 2026", "Mar 2025 – Oct 2026"),
     text: pair(
-      "Bloomlet’te (Readle) dört portal için çalıştım. Sekmeler arası oturum yenilemeyi, canlı sohbeti ve Vipps ödemelerini geliştirdim. Aile hukuku süreçlerinde kullanılan Time4Kids’in arayüzüne destek verdim.",
-      "I worked across four Bloomlet (Readle) portals on cross-tab session refresh, live chat and Vipps payments. I also supported the UI of Time4Kids, a secure communication platform for family law cases.",
+      `${bloomletScope.tr} Sekmeler arası oturum yenileme, canlı sohbet ve Vipps ödemeleri üzerinde çalıştım. Time4Kids’in iletişim ekranlarını iyileştirdim.`,
+      `${bloomletScope.en} I worked on cross-tab session refresh, live chat and Vipps payments. I also improved messaging interfaces in Time4Kids.`,
     ),
     quality: daxapQuality,
     highlights: pair(
       [
-        "Bloomlet’in öğrenci, mentor, kurum ve yönetici portallarında React ve TypeScript ile arayüz geliştirdim.",
+        bloomletScope.tr,
         "Web Locks API ve BroadcastChannel ile sekmelerin aynı anda JWT yenileme isteği göndermesini önledim.",
         "Kurumsal giriş için Feide SSO’yu, ödemeler için Vipps’i entegre ettim. Çalışma gruplarına Stream Chat ile canlı sohbet ekledim.",
         "Time4Kids’te aile hukuku süreçlerinde kullanılan iletişim ekranlarını iyileştirdim.",
       ],
       [
-        "I built React and TypeScript interfaces for Bloomlet’s student, mentor, organization and admin portals.",
+        bloomletScope.en,
         "I prevented concurrent JWT refresh requests across tabs using the Web Locks API and BroadcastChannel.",
         "I integrated Feide SSO for institutional sign-in, Vipps for payments and Stream Chat for study group conversations.",
         "I improved the communication screens used in family law cases on Time4Kids.",
