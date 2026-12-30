@@ -25,20 +25,21 @@ const person = {
   url: profile.url + "/",
   jobTitle: profile.role,
   email: profile.email,
-  sameAs: socialLinks.map((link) => link.url),
-  makesOffer: {
+  sameAs: [...socialLinks.map((link) => link.url), profile.googleProfileUrl],
+  makesOffer: regions.map(({ slug, name }) => ({
     "@type": "Offer",
     itemOffered: {
       "@type": "Service",
-      name: regionalContent[regions[0].slug].title,
-      url: `${profile.url}/${regions[0].slug}/`,
-      areaServed: serviceAreas,
+      name: regionalContent[slug].title,
+      url: `${profile.url}/${slug}/`,
+      areaServed: slug === regions[0].slug ? serviceAreas : [name],
       provider: { "@id": profile.url + "/#person" },
     },
-  },
+  })),
   address: {
     "@type": "PostalAddress",
-    addressLocality: profile.city,
+    addressLocality: profile.district,
+    addressRegion: profile.city,
     addressCountry: "TR",
   },
 };

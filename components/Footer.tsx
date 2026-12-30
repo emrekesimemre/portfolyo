@@ -25,7 +25,11 @@ export default function Footer() {
           <PrivacyLink lang={lang} />
         </div>
         <div className="location">
-          {profile.city}, {profile.country}
+          {profile.district}, {profile.city}, {profile.country}
+          {" · "}
+          <a className="google-profile" href={profile.googleProfileUrl}>
+            {t.googleProfile}
+          </a>
           {lang === "tr" && <RegionLinks />}
         </div>
         <div className="social-links">

@@ -7,9 +7,11 @@ export const profile = {
   year: 2026,
   remote: "Remote",
   focus: "Next.js · React · TS",
+  district: "Manyas",
   city: "Balıkesir",
   country: "Türkiye",
   timezone: "Europe/Istanbul",
+  googleProfileUrl: "https://share.google/z2qW9ghoW9c2UOezj",
   githubUrl: "https://github.com/emrekesimemre",
   linkedinUrl: "https://www.linkedin.com/in/emre-kesim/",
   url: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://emrekesim.com.tr")
@@ -48,9 +50,10 @@ export const dictionary = {
     copied: "Kopyalandı",
     failed: "Kopyalanamadı",
     cv: "CV İndir",
+    googleProfile: "Google İşletme Profilim",
     send: "E-posta Gönder",
     description:
-      "Emre Kesim, Balıkesir merkezli freelance full-stack web geliştirici. Next.js ve React ile geliştirdiğim çok dilli kurumsal siteleri ve web uygulamalarını inceleyin.",
+      "Manyas, Balıkesir merkezli freelance web geliştirici Emre Kesim. Kurumsal web tasarım, çok dilli siteler ve özel web uygulamaları için projelerimi inceleyin.",
     status: "İş ve proje fırsatlarına açık",
     heroRole: "Full-Stack Web Geliştirici (Next.js / React)",
     headline:
@@ -163,9 +166,10 @@ export const dictionary = {
     copied: "Copied",
     failed: "Copy failed",
     cv: "Download CV",
+    googleProfile: "Google Business Profile",
     send: "Send Email",
     description:
-      "Emre Kesim, freelance full-stack web developer based in Balıkesir, Türkiye. Explore my multilingual websites and web applications built with Next.js and React.",
+      "Emre Kesim, freelance full-stack web developer based in Manyas, Balıkesir, Türkiye. Explore my multilingual websites and web applications built with Next.js and React.",
     status: "Open to roles & projects",
     heroRole: "Full-Stack Web Developer (Next.js / React)",
     headline: "Turning complex needs into fast, clear web products.",
@@ -652,7 +656,7 @@ export const technologies = [
 // These service pages are available in Turkish only.
 export const regions = [
   { name: "Balıkesir", slug: "balikesir-web-tasarim" },
-  { name: "Manyas", slug: "manyas-web-tasarim" },
+  { name: profile.district, slug: "manyas-web-tasarim" },
   { name: "Gönen", slug: "gonen-web-tasarim" },
   { name: "Karacabey", slug: "karacabey-web-tasarim" },
   { name: "Erdek", slug: "erdek-web-tasarim" },
@@ -758,9 +762,9 @@ export const regionalContent: Record<
   "manyas-web-tasarim": {
     title: "Manyas Web Tasarım",
     description:
-      "Manyas’ta esnaf, işletme ve kurumlar için yerinde görüşme, hızlı teslim planı, mobil uyumlu web tasarım ve Google Haritalar bağlantısı.",
+      "Manyas’ta freelance web geliştirici Emre Kesim ile iş yerinizde görüşün. Mobil uyumlu web sitesi, ürün kataloğu ve WhatsApp üzerinden teklif alma seçeneklerini inceleyin.",
     intro:
-      "Manyas’ta esnaf, işletme ve kurumlar için mobil uyumlu siteler hazırlıyorum. İş yerinizde buluşup müşterilerinizin en sık sorduğu sorulardan yola çıkarak ilk sayfayı birlikte planlayabiliriz.",
+      "Ben Emre Kesim. Balıkesir’in Manyas ilçesinde çalışıyorum. İş yerinizde buluşup müşterilerinizin en sık sorduğu sorulardan yola çıkarak mobil uyumlu bir web sitesi planlayabiliriz.",
     examples: [
       [
         "Yerinde görüşme",
@@ -771,8 +775,8 @@ export const regionalContent: Record<
         "Telefondan tek dokunuşla aranabilen bir numara, güncel çalışma saatleri ve doğru konuma açılan bir harita bağlantısı eklerim.",
       ],
       [
-        "Hızlı ilk yayın",
-        "Önce tanıtım, hizmetler ve iletişim bilgilerini yayımlayıp ürün kataloğu veya duyuru bölümünü sonra ekleyebiliriz.",
+        "Ürün kataloğundan teklif alma",
+        "Örneğin bir yem bayisi için ürünleri hayvan türüne ve ambalaj ağırlığına göre gruplarım. Müşteri ürün seçtiğinde adı ve paket boyutu WhatsApp mesajına otomatik eklenir.",
       ],
     ],
     faq: [

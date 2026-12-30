@@ -15,6 +15,9 @@ const title = `${profile.name} — ${profile.role}`;
 const description = dictionary.tr.description;
 
 export const metadata: Metadata = {
+  icons: {
+    icon: { url: "/favicon-96.png", sizes: "96x96", type: "image/png" },
+  },
   metadataBase: new URL(profile.url),
   title,
   description,

@@ -14,6 +14,7 @@ import PrivacyLink from "@/components/PrivacyLink";
 import RegionLinks from "@/components/RegionLinks";
 import { RegionalThemeButton } from "@/components/ThemeButton";
 import {
+  dictionary,
   profile,
   projects,
   regionalContent,
@@ -100,6 +101,7 @@ export default function ServicePage({ slug }: { slug: Slug }) {
           "@id": profile.url + "/#person",
           name: profile.name,
           email: profile.email,
+          sameAs: [profile.googleProfileUrl],
           url: profile.url + "/",
         },
       },
@@ -215,7 +217,12 @@ export default function ServicePage({ slug }: { slug: Slug }) {
       </main>
       <footer>
         <h2>{services.closing}</h2>
-        <p>{services.message}</p>
+        <p>
+          {services.message}{" "}
+          <a className="google-profile" href={profile.googleProfileUrl}>
+            {dictionary.tr.googleProfile}
+          </a>
+        </p>
         <ContactLinks mail={mail} showEmail />
         <div className="service-bar">
           <Link href="/" className="service-back">

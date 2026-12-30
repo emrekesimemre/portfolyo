@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { regions, services } from "@/data/portfolio";
+import { profile, regionalContent, regions, services } from "@/data/portfolio";
 
 export default function RegionLinks({ current }: { current?: string }) {
   return (
@@ -12,7 +12,7 @@ export default function RegionLinks({ current }: { current?: string }) {
             href={`/${slug}/`}
             aria-current={slug === current ? "page" : undefined}
           >
-            {name}
+            {name === profile.district ? regionalContent[slug].title : name}
           </Link>
         </span>
       ))}

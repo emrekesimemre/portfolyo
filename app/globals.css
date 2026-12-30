@@ -2202,6 +2202,10 @@ body:has(dialog[open]) {
   }
 }
 
+.google-profile {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .region-links {
   font-size: 12px;
   line-height: 2;
