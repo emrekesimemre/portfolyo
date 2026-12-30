@@ -575,8 +575,7 @@ sup {
   height: 246px;
   color: var(--detail);
 }
-.mock,
-.sync-icon {
+.mock {
   background: linear-gradient(145deg, #fff, #ffffffdd);
   position: absolute;
   box-shadow:
@@ -584,19 +583,6 @@ sup {
     0 3px 5px #2531490a,
     inset 0 0 0 1px white;
   border-radius: 15px;
-}
-.browser {
-  width: 174px;
-  height: 130px;
-  top: 57px;
-  left: -7px;
-  transform: rotate(-7deg);
-  overflow: hidden;
-}
-.pane1 {
-  left: auto;
-  right: -7px;
-  transform: rotate(7deg);
 }
 .chrome {
   height: 29px;
@@ -612,19 +598,8 @@ sup {
   background: currentColor;
   opacity: 0.35;
 }
-.lesson {
-  margin: 17px;
-}
-.lesson svg.lucide {
-  width: 30px;
-  height: 30px;
-  background: var(--tint);
-  padding: 5px;
-  border-radius: 8px;
-}
 .lines:before,
-.lines:after,
-.progress {
+.lines:after {
   content: "";
   display: block;
   height: 6px;
@@ -637,49 +612,69 @@ sup {
   width: 62%;
   opacity: 0.6;
 }
-.lesson .lines {
-  position: absolute;
-  left: 58px;
-  top: 51px;
-  width: 53%;
+.portal-window {
+  width: 318px;
+  top: 12px;
+  left: 0;
+  transform: rotate(-4deg);
 }
-.progress {
-  margin-top: 20px;
-  width: 100%;
-  background: linear-gradient(to right, var(--detail) 65%, var(--tint) 65%);
+.portal-window .chrome {
+  height: 42px;
+  border-color: #dae4f4;
 }
-svg.tick {
-  position: absolute;
-  top: 21px;
-  right: 13px;
-  border-radius: 50%;
-  background: var(--detail);
-  color: white;
-  padding: 3px;
-  stroke-width: 3;
+.portal-window strong {
+  margin-left: 12px;
+  font-size: 16px;
 }
-.sync-link {
-  position: absolute;
-  left: 163px;
-  top: 50%;
-  width: 75px;
-  border-top: 2px dashed var(--detail);
-}
-.sync-icon {
-  width: 52px;
-  height: 52px;
-  top: calc(50% - 26px);
-  left: calc(50% - 26px);
-  background: linear-gradient(150deg, #68a6ff, #065be6);
-  color: white;
+.portal-grid {
   display: grid;
-  place-items: center;
-  border: 3px solid #eef5ff;
-  border-radius: 50%;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 14px;
 }
-.sync-icon svg.lucide {
-  width: 22px;
-  height: 22px;
+.portal-grid > div {
+  background: #edf3ff;
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+.portal-grid .lines {
+  margin-top: 8px;
+}
+.chat-window {
+  top: 57px;
+  right: 0;
+  width: 156px;
+  padding: 14px;
+  transform: rotate(5deg);
+  background: #fff;
+}
+.chat-window strong {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 15px;
+  color: #19315a;
+}
+.chat-window .lines {
+  background: #eaf0fa;
+  width: 80%;
+  padding: 8px;
+  border-radius: 9px 9px 9px 2px;
+  margin-top: 10px;
+}
+.chat-window .lines:nth-child(3) {
+  margin-left: auto;
+  background: var(--detail);
+  border-radius: 9px 9px 2px;
+}
+.chat-window .lines:before,
+.chat-window .lines:after {
+  height: 4px;
+  background: #a8bad7;
+}
+.chat-window .lines:nth-child(3)::before,
+.chat-window .lines:nth-child(3)::after {
+  background: white;
 }
 .mentor {
   --tint: #ffe6d2;
@@ -875,6 +870,17 @@ input {
 .job p {
   color: var(--ink);
   margin-bottom: 10px;
+}
+.job-highlights {
+  list-style: disc;
+  padding-left: 1.1em;
+  margin-bottom: 14px;
+}
+.job-highlights li + li {
+  margin-top: 9px;
+}
+.job-highlights li::marker {
+  color: var(--accent);
 }
 .job small {
   color: var(--muted);
@@ -1377,6 +1383,7 @@ body:has(dialog[open]) {
     margin-bottom: 14px;
   }
   .job p,
+  .job-highlights,
   .education p {
     font-size: 14px;
   }

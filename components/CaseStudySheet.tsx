@@ -38,7 +38,7 @@ export default function CaseStudySheet({ index }: { index: number }) {
           </p>
           {project.detail[lang].map((text, i) => (
             <div key={i}>
-              <h3>{t.parts[i]}</h3>
+              <h3>{project.headings?.[lang][i] ?? t.parts[i]}</h3>
               <p>{text}</p>
             </div>
           ))}

@@ -1,8 +1,9 @@
 import Image from "next/image";
 import {
-  ArrowLeftRight,
-  BookOpen,
-  Check,
+  Building2,
+  MessagesSquare,
+  ShieldCheck,
+  Users,
   Video,
   GraduationCap,
 } from "lucide-react";
@@ -40,24 +41,25 @@ export function ProjectArt({
       <div className="drawing">
         {id === "daxap" && (
           <>
-            {[BookOpen, GraduationCap].map((Icon, i) => (
-              <div className={"browser mock pane" + i} key={i}>
-                <div className="chrome">
-                  <i />
-                  <i />
-                  <i />
-                </div>
-                <div className="lesson">
-                  <Icon />
-                  <div className="lines" />
-                  <div className="progress" />
-                </div>
-                <Check className="tick" />
+            <div className="portal-window mock">
+              <div className="chrome">
+                <i /><i /><i />
+                <strong>Bloomlet</strong>
               </div>
-            ))}
-            <div className="sync-link" />
-            <div className="sync-icon">
-              <ArrowLeftRight />
+              <div className="portal-grid">
+                {[GraduationCap, Users, Building2, ShieldCheck].map((Icon, i) => (
+                  <div key={i}>
+                    <Icon />
+                    <div className="lines" />
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="chat-window mock">
+              <strong><MessagesSquare />Time4Kids</strong>
+              <div className="lines" />
+              <div className="lines" />
+              <div className="lines" />
             </div>
           </>
         )}

@@ -31,9 +31,16 @@ export default function Experience() {
             <span lang="en">{job.role}</span>
           </div>
           <div>
-            <p>
-              {job.text[lang]} {job.quality?.[lang]}
-            </p>
+            {job.highlights ? (
+              <ul className="job-highlights">
+                {job.highlights[lang].map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+                <li><strong>{job.quality[lang]}</strong></li>
+              </ul>
+            ) : (
+              <p>{job.text[lang]}</p>
+            )}
             <small lang="en">{job.tools.join(" · ")}</small>
           </div>
         </article>
