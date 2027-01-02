@@ -2220,6 +2220,7 @@ body:has(dialog[open]) {
   color: var(--muted);
 }
 .region-links span {
+  display: inline-block;
   white-space: nowrap;
 }
 .region-links a {
